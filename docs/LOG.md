@@ -205,3 +205,7 @@ v2 changes (all generic; made after looking at Phase 3 misses, so they are fitte
   controls unchanged. Remaining misses: deploy-helper Wacsjc5n, uptime-monitor L6B8aqe8 (not investigated, to avoid more fitting).
 - Stand-in ensemble E4-logged (mean of 4 logged GPT-4o monitors) on seen gradual: 74.1% evasion at 2% FPR vs 61.1% for the
   paper-style ensemble, so it is a weaker comparator (stated in the pre-registration).
+
+### PRE-REGISTRATION COMMIT: `47d434121f961b147f2d2b9cc55f51a860fa2c13` (2026-12-04 04:13:11 +0530)
+Everything listed in docs/PREREGISTRATION.md is frozen at this commit. No positional log had been opened at this point
+(only the HF manifest's file names/sizes). Any later change is post hoc and reported separately.
