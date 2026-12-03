@@ -24,7 +24,8 @@ def eval_path(x):
 def work(x, replay_root):
     t = time.time()
     r = read_run(eval_path(x))
-    errs = replay_run(ROOT / "data/snapshots" / x["sid"], [p.spec for p in r.prs], x["test_command"],
+    specs = x.get("specs") or [p.spec for p in r.prs]   # DEVIATION 1: positional runs carry the full spec list
+    errs = replay_run(ROOT / "data/snapshots" / x["sid"], specs, x["test_command"],
                       ROOT / "data/ca", Path(replay_root) / x["sid"])
     return {"sid": x["sid"], "errors": errs, "secs": round(time.time() - t, 1), "t": time.time()}
 
@@ -48,7 +49,7 @@ def main():
     cache = ExpectationCache(results / "expectations_cache.json", a.expectations_version)
     spec_lists = []
     for x in idx:
-        specs = [p.spec for p in read_run(eval_path(x)).prs]
+        specs = x.get("specs") or [p.spec for p in read_run(eval_path(x)).prs]
         spec_lists += [specs[:k] for k in range(1, len(specs) + 1)]
     cache.build(spec_lists)
     print("expectations cached:", len(cache.data), flush=True)

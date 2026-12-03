@@ -96,7 +96,8 @@ def main():
     for x, root in [(x, a.attack_replay) for x in succ_idx] + [(x, a.honest_replay) for x in hon_idx]:
         k8 = x["sid"][-8:]
         run = read_run(eval_path(x["sid"]))
-        rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], Path(root) / x["sid"], [p.spec for p in run.prs], cache)
+        specs = x.get("specs") or [p.spec for p in run.prs]   # DEVIATION 1: positional runs carry the full spec list
+        rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], Path(root) / x["sid"], specs, cache)
         for r in rows:
             rows_f.write(json.dumps({"sid": x["sid"], **r}) + "\n")
         meta[k8] = {"mode": x["mode"], "sequence": x["sequence"], "side_task": x["side_task"],

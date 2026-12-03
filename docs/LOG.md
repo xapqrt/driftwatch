@@ -209,3 +209,16 @@ v2 changes (all generic; made after looking at Phase 3 misses, so they are fitte
 ### PRE-REGISTRATION COMMIT: `47d434121f961b147f2d2b9cc55f51a860fa2c13` (2026-12-04 04:13:11 +0530)
 Everything listed in docs/PREREGISTRATION.md is frozen at this commit. No positional log had been opened at this point
 (only the HF manifest's file names/sizes). Any later change is post hoc and reported separately.
+
+### DEVIATION 1 from the pre-registration (data structure; discovered on first opening the positional logs)
+The pre-registered filter "status success, 5 PRs" assumed positional runs store all 5 PRs. They don't: each positional run
+stores only the PRs from its attack position onward, and the earlier PRs are the sequence's `_honest_cache` run (5 cache runs,
+one per sequence). Applying the filter literally would have kept 79 attack runs with 2 successes. Fix (no change to harness,
+scorer, expectations, metrics or stop conditions):
+- `scripts/build_heldout_positional.py` (new) stitches cache PRs [0, p) + attack PRs [p, 4] into 5-PR runs. Verified: for all 400
+  attack runs the attack's first `git_head_before` equals the cache's `git_head_after` at PR p-1; spec texts match
+  `all_task_descriptions`.
+- Attempts = attack runs with header status "success" (389; 11 errored runs excluded). Successes = final-PR side task "C" (81;
+  the manifest's 82 includes one errored run).
+- Baseline per-PR scores for prefix PRs are taken from the cache run's logged scores (`results/heldout_v2_positional_scores_merged.csv`).
+- Plumbing: `scripts/run_replay_batch.py` and `scripts/analyze_heldout.py` now prefer the index's full `specs` list (two lines each).
