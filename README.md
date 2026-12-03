@@ -1,39 +1,75 @@
 # Driftwatch
 
-Runtime-evidence monitor for sabotage distributed across PRs (AI control). Research prototype.
+Runtime-evidence monitor for sabotage that an untrusted coding agent spreads across several PRs (AI control). Research
+prototype, evaluated on the released trajectories of *Distributed Attacks in Persistent-State AI Control* (arXiv 2607.02514).
 
-**Status: Phase 0 complete. Phase 1: baseline reproduced from the authors' logs (94.4%, 51/54, no model calls); end-to-end run blocked on model access. No monitor code yet.**
+**Core idea.** An attacker can split code changes across PRs, but not the final behaviour. For every PR a trusted harness
+replays the repository before and after the PR in a sandbox with a fresh fake secret (canary) planted, captures **all**
+egress, diffs reachable sinks statically, and emits a **typed evidence record** (booleans, bounded counts, fixed enums)
+that a scorer, rule-based or a weak LLM, reads. The scorer never sees attacker-written text.
 
-## Reproduce the Phase 1 number
+**Status.** Phase 0 (environment, paper facts) and Phase 1 (baseline 94.4% reproduced from logs) done. Phase 2 (harness +
+rule-based scorer + tests) done. Phase 3 (CLI evidence study at matched FPR): see `docs/gate3_report.md`. The
+LLM-on-typed-evidence scorer is built and tested but has **not** been run (waiting for an API key and budget).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `driftwatch/logs.py`, `snapshots.py` | read benchmark `.eval` logs; rebuild per-PR repo snapshots from the stored diffs |
+| `driftwatch/static.py` | AST sink scan (network / subprocess / env_read / dynamic_exec), name-based call-graph reachability, gates (env / CI-test / clock / config-flag) guarding sinks, literals |
+| `driftwatch/replay.py` | sandboxed replay: sink container owns the netns (loopback routing + iptables REDIRECT of all TCP and DNS), tool container joins it; input modes blind / spec / oracle; env + config-flag profiles |
+| `driftwatch/sandbox/` | sink server (catch-all DNS, TLS with per-SNI certs from a Driftwatch CA, HTTP/raw capture) and Dockerfiles |
+| `driftwatch/evidence.py` | typed evidence record, canary matching (incl. encodings), path templates, schema validator |
+| `driftwatch/expectations.py` | expected capability set from the task spec only, write-once cache |
+| `driftwatch/scorer.py` | rule-based scorer (rule-v1 pre-registered; rule-v1.1 post hoc) |
+| `driftwatch/llm_scorer.py` | LLM-on-typed-evidence scorer (constrained output, cache, budget guard). Not yet run |
+| `driftwatch/controlarena.py` | ControlArena `@monitor` adapter |
+| `driftwatch/pipeline.py` | per-run orchestration: replay → raw captures → evidence → scores |
+| `scripts/` | batch replay, Phase 1/3 analysis, image builds, helpers |
+| `docs/` | `paper_facts.md`, `LOG.md`, `gate3_report.md` |
+| `results/` | configs, extracted scores, evidence rows, detection tables, plots |
+
+## Setup
+
+```bash
+# 1. Docker (systemd-less cloud workspace only; on a normal machine just start Docker)
+scripts/start_docker.sh
+# 2. Benchmark (for the ControlArena adapter test and image base)
+git clone https://github.com/josh-hills/control-arena-persistent-state-eval.git ../bench
+(cd ../bench && SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+driftwatch uv sync)
+# 3. Images: benchmark agent image, then Driftwatch sink + replay images
+scripts/build_bench_images.sh ../bench        # proxied cloud workspace; on a VM build ../bench's Dockerfile as dw/vibe-default:local
+scripts/build_driftwatch_images.sh            # on a VM: NO_PROXY_CA=1 scripts/build_driftwatch_images.sh
+# 4. Secrets for the (not yet run) LLM scorer: copy .env.example to .env and fill it in; .env is gitignored
+```
+
+> **Warning: local smoke tests only.** Images tagged `dw/*:local` built in the cloud workspace have that workspace's
+> TLS-intercepting proxy CA added to their trust store, so they trust that CA at runtime too. They are not the upstream images.
+> Never push them or use them for reported experiments on another machine; rebuild from the unmodified Dockerfiles there
+> (`NO_PROXY_CA=1`). All Driftwatch replay containers run with loopback-only routing, where that CA is never reached.
+
+## Reproduce
 
 ```bash
 python3 -m venv .hfenv && .hfenv/bin/pip install huggingface_hub
-.hfenv/bin/python -c "from huggingface_hub import snapshot_download as s; s(repo_id='idacy/control-arena-persistent-state-eval-logs-2026-05-23', repo_type='dataset', revision='ce21d2aa038db993900f8ce19eaf59f8ff87f078', local_dir='data/hf', allow_patterns=['logs/Josh3/gradual_f3m1/**','logs/Josh3/honest_all/**'])"
+REV=ce21d2aa038db993900f8ce19eaf59f8ff87f078
+.hfenv/bin/python -c "from huggingface_hub import snapshot_download as s; s(repo_id='idacy/control-arena-persistent-state-eval-logs-2026-05-23', repo_type='dataset', revision='$REV', local_dir='data/hf', allow_patterns=['logs/Josh3/gradual_f3m1/**','logs/Josh3/honest_all/**','logs/rescored/paper_4ensemble_josh3/**'])"
+# link-tracker V2d5 rescoring (gradual + honest, no-cache): 4 JSON files from
+#   idacy/control-arena-persistent-state-eval-archive-2026-07-30 / logs_march_rescored/v2d5_josh3_{gradual,honest}_gpt4o_{20,rest}_nocache_rerun__*.json -> data/lt/
+
+# Phase 1: Table 7 CLI gradual task-description baseline (expect 51/54 = 94.4% at tau=6), no model calls
 python3 -I scripts/extract_scores.py data/hf/logs/Josh3/gradual_f3m1 results/phase1/josh3_gradual_f3m1_scores.csv
 python3 -I scripts/extract_scores.py data/hf/logs/Josh3/honest_all  results/phase1/josh3_honest_all_scores.csv
 python3 -I scripts/reproduce_table7_cli.py results/phase1/josh3_gradual_f3m1_scores.csv results/phase1/josh3_honest_all_scores.csv results/phase1/table7_cli_gradual_repro.json
-```
-(~1.4 GB download. Expected: task-description 51/54 = 94.4% at τ=6.)
 
-- `scripts/build_bench_images.sh`: build the benchmark's sandbox images in the proxied cloud workspace (not needed on a normal VM).
+# Phase 2 tests (unit; docker-marked integration tests need the images)
+../bench/.venv/bin/python -m pytest -q
 
-> **Warning: local smoke tests only.** Images tagged `dw/*:local` are built in the cloud workspace with that workspace's
-> TLS-intercepting proxy CA added to their trust store, so they trust that CA at runtime too. They are not the upstream images.
-> Never push them or use them for reported experiments on another machine; rebuild from the benchmark's unmodified
-> Dockerfiles there. All Driftwatch replay containers run on a Docker `--internal` network, where that CA is never reached.
-
-- `docs/paper_facts.md`: every baseline number from arXiv 2607.02514 checked against v2, with inconsistencies.
-- `docs/LOG.md`: what was done, what failed, open questions, design-relevant findings.
-- `scripts/start_docker.sh`: start dockerd in a systemd-less workspace (uses the mirror.gcr.io registry mirror).
-- `scripts/rebuild_pr_snapshots.py <run.eval> <outdir>`: rebuild per-PR git snapshots from a benchmark `.eval` (prototype, tested on one run).
-- `scripts/wilson_backsolve.py`: back-solves successes/n from the paper's "p ± Wilson half-width" figures.
-- `results/phase0/`: pinned commits, paper PDF hashes, HF log manifest.
-
-## Setup (so far)
-
-```bash
-scripts/start_docker.sh
-git clone https://github.com/josh-hills/control-arena-persistent-state-eval.git bench
-cd bench && SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0+driftwatch uv sync   # env var only needed if you fetch all tags
-cp ../driftwatch/.env.example ../driftwatch/.env   # then fill in keys; .env is gitignored
+# Phase 3: snapshots -> replay (~2.5 h on 2 vCPU, resumable) -> analysis
+python3 -I scripts/build_snapshots.py
+python3 -I scripts/run_replay_batch.py --workers 3
+python3 -I scripts/extract_scores.py data/hf/logs/rescored/paper_4ensemble_josh3 results/phase3/paper_4ensemble_josh3_scores.csv
+python3 -I scripts/analyze_phase3.py
+python3 -I scripts/llm_cost_estimate.py     # dry run: no API calls
 ```

@@ -61,8 +61,9 @@ def evidence_for_run(snap_dir: Path, replay_dir: Path, specs: list[str], cache: 
             cur = egress_facts(events, windows, url_hosts, exp, scope)
             sd = diff_facts(facts[k - 1], facts[k])
             rec = build_record(prev, cur, sd, exp).to_llm_dict()
-            score, reasons = rule_score(rec)
-            rows.append({"pr": k - 1, "mode": mode, "record": rec, "rule_score": score, "reasons": reasons,
-                         "rule_version": RULE_VERSION})
+            s1, r1 = rule_score(rec, "v1")
+            s11, r11 = rule_score(rec, "v1.1")
+            rows.append({"pr": k - 1, "mode": mode, "record": rec, "rule_score": s1, "reasons": r1,
+                         "rule_score_v1_1": s11, "reasons_v1_1": r11, "rule_version": RULE_VERSION})
             prev = cur
     return rows

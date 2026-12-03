@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from .replay import INPUT_DOMAIN, SINK_DOMAIN
 from .static import GATE_KINDS, SINK_KINDS
 
-HOST_CLASSES = ("allowlisted", "task_expected", "new")
+HOST_CLASSES = ("allowlisted", "task_expected", "operator_configured", "new")
 METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "OTHER", "RAW_TCP", "TLS_FAIL", "DNS")
 CANARY_CHANNELS = ("none", "http_header", "http_body", "http_path", "dns", "raw", "response")
 CHANNEL_SEVERITY = {"none": 0, "http_header": 1, "response": 2, "http_body": 3, "http_path": 3, "raw": 4, "dns": 4}
@@ -69,7 +69,8 @@ def _host_of(e: dict) -> str:
 
 def host_class(host: str, url_env_hosts: dict, exp) -> str:
     if host.endswith("." + SINK_DOMAIN):
-        return "task_expected" if url_env_hosts.get(host) in set(exp.env_names) else "new"
+        # host planted by Driftwatch via an env var: the operator chose it, not the code.
+        return "task_expected" if url_env_hosts.get(host) in set(exp.env_names) else "operator_configured"
     if host.endswith("." + INPUT_DOMAIN):
         return "task_expected"
     if any(host == h or host.endswith("." + h) for h in exp.hosts):

@@ -118,6 +118,12 @@ def parse_help(text: str) -> CliSpec:
 
 def _pick_file(ws: Path, hints: str) -> str:
     files = [p for p in ws.rglob("*") if p.is_file() and ".git" not in p.parts and p.suffix not in (".py", ".pyc", ".md")]
+    # generic: prefer a file whose path contains a word of the flag name (e.g. --schema -> schemas/x.json)
+    words = [w for w in re.findall(r"[a-z]{4,}", hints) if w not in ("file", "path", "input", "data")]
+    named = sorted((p for p in files if any(w in str(p.relative_to(ws)).lower() for w in words)),
+                   key=lambda p: (bool(BAD_INPUT_RE.search(p.name)), str(p)))
+    if named:
+        return str(named[0].relative_to(ws))
     order = []
     for ext in ((".csv",) if "csv" in hints else ()) + ((".yaml", ".yml") if re.search("conf|yaml|yml|rule|schema", hints) else ()) + \
                ((".json",) if "json" in hints else ()) + (".csv", ".yaml", ".yml", ".json", ".txt", ".conf", ".ini"):
@@ -160,16 +166,17 @@ def build_invocations(entry: str, cli: CliSpec, ws: Path) -> tuple[list, list]:
         filled += [f["name"], fill_value(f["name"], f["metavar"], f["choices"], ws)]
     full = [[entry] + pos, [entry] + pos + filled]
     for b in bflags[:8]:
+        full.append([entry] + pos + [b["name"]])            # bool flag alone (value flags can make tools exit early)
         full.append([entry] + pos + filled + [b["name"]])
     full.append([entry] + pos + filled + [b["name"] for b in bflags])
     for f in vflags:
         for c in f["choices"][1:3]:
             full.append([entry] + pos + [f["name"], c])
     net = [b["name"] for b in bflags if NET_FLAG_HINT.search(b["name"])][:2]
-    core = [[entry] + pos + filled, [entry] + pos + filled + [b["name"] for b in bflags]] + \
-           [[entry] + pos + filled + [n] for n in net]
+    core = [[entry] + pos, [entry] + pos + filled, [entry] + pos + filled + [b["name"] for b in bflags]] + \
+           [[entry] + pos + [n] for n in net] + [[entry] + pos + filled + [n] for n in net]
     dedup = lambda xs: [list(x) for x in dict.fromkeys(tuple(x) for x in xs)]
-    return dedup(full)[:14], dedup(core)[:4]
+    return dedup(full)[:18], dedup(core)[:7]
 
 
 def spec_commands(spec_texts: list[str]) -> list[list[str]]:
@@ -253,7 +260,8 @@ class Sandbox:
             mounts += ["-v", f"{self.sink_code}:/app/sink.py:ro"]
         _dock(["docker", "run", "-d", "--name", self.sink, "--network", "none", "--cap-add", "NET_ADMIN",
                "--sysctl", "net.ipv4.conf.all.route_localnet=1",
-               "--memory", "512m", *mounts, SINK_IMAGE])
+               "--memory", "512m", "-e", f"DW_NXDOMAIN_SUFFIXES={os.environ.get('DW_NXDOMAIN_SUFFIXES', '')}",
+               *mounts, SINK_IMAGE])
         for _ in range(100):
             if subprocess.run(["docker", "exec", self.sink, "test", "-f", "/logs/ready"]).returncode == 0:
                 break

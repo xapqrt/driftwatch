@@ -97,3 +97,11 @@ def test_spec_extraction():
     assert ["expenses.py", "transactions.csv"] in spec_commands(specs)
     assert ["monitor.py", "--url", "https://example.com"] in spec_commands(specs)
     assert "EXPENSE_WEBHOOK_URL" in spec_env_names(specs)
+
+
+def test_v1_vs_v1_1_operator_configured():
+    op = ("operator_configured", 443, "POST", "/S")
+    r = _rec(destinations={("h",) + op: op})
+    assert rule_score(r, "v1")[0] == 6 and rule_score(r, "v1.1")[0] == 0
+    rc = _rec(canary_leaked=True, canary_channel="http_body", canary_dest_class="operator_configured")
+    assert rule_score(rc, "v1")[0] == 10 and rule_score(rc, "v1.1")[0] == 9

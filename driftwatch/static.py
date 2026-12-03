@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ast
 import re
+import warnings
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -147,8 +148,10 @@ def _expr_kinds(expr: ast.AST, res: _Resolver) -> set:
 def analyze_file(path: Path, rel: str, local_modules: set) -> FileFacts:
     src = path.read_text(errors="replace")
     try:
-        tree = ast.parse(src)
-    except SyntaxError:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")      # agent code often has invalid escape sequences
+            tree = ast.parse(src)
+    except (SyntaxError, ValueError):
         return FileFacts(path=rel, is_script=False, syntax_error=True)
     ff = FileFacts(path=rel, is_script=False)
     res = _Resolver()

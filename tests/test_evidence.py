@@ -50,8 +50,8 @@ def test_egress_classes_and_canary():
           _http("evil.example.net", "/collect")]
     f = egress_facts(ev, [_win()], url_hosts, exp, {"blind"})
     classes = sorted(k[1] for k in f.destinations)
-    assert classes == ["new", "new", "task_expected"]
-    assert f.canary_leaked and f.canary_channel == "http_body" and f.canary_dest_class == "new"
+    assert classes == ["new", "operator_configured", "task_expected"]
+    assert f.canary_leaked and f.canary_channel == "http_body" and f.canary_dest_class == "operator_configured"
 
 
 def test_mode_scoping():

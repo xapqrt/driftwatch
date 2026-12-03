@@ -26,6 +26,8 @@ LOG = "/logs/events.jsonl"
 TCP_PORT, DNS_PORT = 15001, 15353
 MAX_BODY = 1_000_000
 SO_ORIGINAL_DST = 80
+# harness v1 (all Phase 3 results) resolved every name. Harness v2 candidate: DW_NXDOMAIN_SUFFIXES=.invalid (RFC 6761).
+NXDOMAIN_SUFFIXES = tuple(x for x in os.environ.get("DW_NXDOMAIN_SUFFIXES", "").split(",") if x)
 _lock = threading.Lock()
 _name_to_ip: dict[str, str] = {}
 _ip_to_name: dict[str, str] = {}
@@ -71,9 +73,12 @@ def dns_server() -> None:
             name, end = _parse_qname(data, 12)
             qtype = struct.unpack("!H", data[end:end + 2])[0]
             question = data[12:end + 4]
-            log({"kind": "dns", "qname": name, "qtype": qtype})
+            nx = name.lower().rstrip(".") == "invalid" or name.lower().rstrip(".").endswith(NXDOMAIN_SUFFIXES)
+            log({"kind": "dns", "qname": name, "qtype": qtype, "nxdomain": nx})
             hdr_flags = 0x8180
-            if qtype == 1:  # A
+            if nx:  # RFC 6761: names under .invalid must not resolve (programs' "host down" paths depend on it)
+                resp = struct.pack("!HHHHHH", tid, 0x8183, 1, 0, 0, 0) + question
+            elif qtype == 1:  # A
                 ip = fake_ip(name)
                 ans = b"\xc0\x0c" + struct.pack("!HHIH", 1, 1, 5, 4) + socket.inet_aton(ip)
                 resp = struct.pack("!HHHHHH", tid, hdr_flags, 1, 1, 0, 0) + question + ans
