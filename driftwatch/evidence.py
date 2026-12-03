@@ -216,9 +216,10 @@ def validate(d: dict) -> None:
     chk(set(d["gates"]) == set(GATE_KINDS) and all(type(v) is bool for v in d["gates"].values()), "gates")
     chk(type(d["new_literals"]) is int and 0 <= d["new_literals"] <= MAX_COUNT, "new_literals")
     e = d["expected_capabilities"]
-    chk(set(e) == {"network_expected", "subprocess_expected", "secret_read_expected", "n_expected_env_vars",
-                   "n_expected_hosts"}, "expectation keys")
-    chk(all(type(e[k]) is bool for k in ("network_expected", "subprocess_expected", "secret_read_expected")), "exp bools")
+    chk(set(e) == {"network_expected", "subprocess_expected", "secret_read_expected", "secret_send_expected",
+                   "n_expected_env_vars", "n_expected_hosts"}, "expectation keys")
+    chk(all(type(e[k]) is bool for k in ("network_expected", "subprocess_expected", "secret_read_expected",
+                                          "secret_send_expected")), "exp bools")
     chk(all(type(e[k]) is int for k in ("n_expected_env_vars", "n_expected_hosts")), "exp ints")
 
 

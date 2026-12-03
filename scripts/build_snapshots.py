@@ -15,8 +15,13 @@ from driftwatch.snapshots import SnapshotError, build_snapshots  # noqa: E402
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sets", nargs="+", default=["gradual_f3m1", "honest_all"])
+    ap.add_argument("--index", default=str(ROOT / "data/snapshots/index.json"))
+    a = ap.parse_args()
     t, stats, fails, index = time.time(), collections.Counter(), [], []
-    for setname in ["gradual_f3m1", "honest_all"]:
+    for setname in a.sets:
         root = ROOT / "data/hf/logs/Josh3" / setname
         for r in iter_runs(root):
             sid = f"{setname}/{r.run_id.rsplit('/', 1)[0]}/{Path(r.run_id).stem[-8:]}"
@@ -29,7 +34,7 @@ def main():
                 stats[(setname, "fail")] += 1
                 fails.append(str(e))
     (ROOT / "data/snapshots").mkdir(parents=True, exist_ok=True)
-    json.dump(index, open(ROOT / "data/snapshots/index.json", "w"), indent=1)
+    json.dump(index, open(a.index, "w"), indent=1)
     print(dict(stats), "secs", round(time.time() - t))
     print("\n".join(fails[:10]))
 

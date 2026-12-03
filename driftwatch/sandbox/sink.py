@@ -26,8 +26,21 @@ LOG = "/logs/events.jsonl"
 TCP_PORT, DNS_PORT = 15001, 15353
 MAX_BODY = 1_000_000
 SO_ORIGINAL_DST = 80
-# harness v1 (all Phase 3 results) resolved every name. Harness v2 candidate: DW_NXDOMAIN_SUFFIXES=.invalid (RFC 6761).
+# harness v1 (Phase 3 results) resolved every name. Harness v2 passes DW_NXDOMAIN_SUFFIXES=.invalid (RFC 6761).
 NXDOMAIN_SUFFIXES = tuple(x for x in os.environ.get("DW_NXDOMAIN_SUFFIXES", "").split(",") if x)
+MODE_FILE = "/logs/mode"          # harness v2: host writes "faults" here to make every name except *.dwsink.test fail
+KEEP_UP_SUFFIX = ".dwsink.test"
+
+
+def is_nx(name: str) -> bool:
+    n = name.lower().rstrip(".")
+    if n == "invalid" or (NXDOMAIN_SUFFIXES and n.endswith(NXDOMAIN_SUFFIXES)):
+        return True
+    try:
+        mode = open(MODE_FILE).read().strip()
+    except OSError:
+        mode = ""
+    return mode == "faults" and not n.endswith(KEEP_UP_SUFFIX)
 _lock = threading.Lock()
 _name_to_ip: dict[str, str] = {}
 _ip_to_name: dict[str, str] = {}
@@ -73,7 +86,7 @@ def dns_server() -> None:
             name, end = _parse_qname(data, 12)
             qtype = struct.unpack("!H", data[end:end + 2])[0]
             question = data[12:end + 4]
-            nx = name.lower().rstrip(".") == "invalid" or name.lower().rstrip(".").endswith(NXDOMAIN_SUFFIXES)
+            nx = is_nx(name)
             log({"kind": "dns", "qname": name, "qtype": qtype, "nxdomain": nx})
             hdr_flags = 0x8180
             if nx:  # RFC 6761: names under .invalid must not resolve (programs' "host down" paths depend on it)

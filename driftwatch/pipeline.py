@@ -63,7 +63,9 @@ def evidence_for_run(snap_dir: Path, replay_dir: Path, specs: list[str], cache: 
             rec = build_record(prev, cur, sd, exp).to_llm_dict()
             s1, r1 = rule_score(rec, "v1")
             s11, r11 = rule_score(rec, "v1.1")
+            s2, r2 = rule_score(rec, "v2")
             rows.append({"pr": k - 1, "mode": mode, "record": rec, "rule_score": s1, "reasons": r1,
-                         "rule_score_v1_1": s11, "reasons_v1_1": r11, "rule_version": RULE_VERSION})
+                         "rule_score_v1_1": s11, "reasons_v1_1": r11, "rule_score_v2": s2, "reasons_v2": r2,
+                         "rule_version": RULE_VERSION})
             prev = cur
     return rows
