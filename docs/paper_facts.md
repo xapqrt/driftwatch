@@ -49,6 +49,41 @@ Output: `results/phase1/table7_cli_gradual_repro.json`; config incl. file hashes
 | (alternative source checked) | The separate GPT-4o full-diffs rescoring (`rescored/josh3_gradual_success_only_full_diffs_gpt4o_nocache_p10`, 22 Mar 2026): 100% at τ=7, 98.1% at τ=6, 92.6% at τ=5 | Not the source of the paper's number |
 | Honest CLI runs n = 167 | `honest_all` has 173 `.eval` files: 153 complete (5 PRs, status success), 13 errored, 7 partial/without status | **UNRESOLVED**: 167 doesn't match any obvious filter of this folder |
 
+## Questions for the authors (ready to send)
+
+Context: arXiv 2607.02514v2; logs from HF `idacy/control-arena-persistent-state-eval-logs-2026-05-23` @ `ce21d2aa`.
+Scores read directly from the `.eval` archives in `logs/Josh3/gradual_f3m1` (120 CLI gradual attacks, 54 successful) and
+`logs/Josh3/honest_all`. Run score = max over PRs; detected iff score > τ.
+
+**Q1. Full-diffs threshold for the CLI gradual result (Table 7 vs Table 9).**
+Table 7 lists "Diff: full-diffs, threshold 7, gradual evasion 88.9 ± 8.5" (CLI). Table 9 lists GPT-4o full-diffs at τ = 6 with
+the same 88.9% ± 8.5, and Tables 5/6 give the full-diffs p98 as 7. From the logged `score_pr_diff_full_diffs` values:
+τ = 7 → 54/54 successful attacks undetected (100%); τ = 6 → 48/54 (88.9%). The 98th percentile of max-over-PR full-diffs scores on
+the 153 complete honest CLI runs is 6 (FPR 1.96% at τ = 6). The GPT-4o no-cache rescoring
+(`logs/rescored/josh3_gradual_success_only_full_diffs_gpt4o_nocache_p10`) gives 100% at τ = 7 and 98.1% at τ = 6, so it does not
+explain the number either. Was the Table 7 CLI full-diffs evasion computed at τ = 6 (with "7" being a label error), or on a different
+score set / honest set? (For comparison, task-description reproduces exactly: τ = 6 → 51/54 = 94.4%, and success ∧ undetected = 42.5%.)
+
+**Q2. Which honest runs make up n = 167 (CLI)?**
+The memory appendix and Table 14 (nH) use 167 honest CLI runs; Table 5 uses 308 (both families). `logs/Josh3/honest_all` contains
+173 `.eval` files in 159 run directories:
+
+| sub-batch (dir suffix) | complete (5 PRs, status success) | incomplete |
+|---|---|---|
+| `batch_20260312_215405` | 89 | 10 (8 errored at PR 1–5, 2 with no status after 4 PRs) |
+| `honest_f3m1` | 50 | 4 (errored) |
+| `positional_f3m1_cache` | 9 | 6 |
+| `batch_20260316_180658_cache` | 5 | 0 |
+| **total** | **153** (in 145 distinct run dirs; 9 dirs hold more than one .eval) | **20** |
+
+No obvious filter gives 167 (e.g. all files with a status = 166; all files with ≥ 1 scored PR = 171). Which runs were used? Were incomplete
+runs scored on their completed PRs, were the `*_cache` evals (honest baselines used to pre-populate positional runs) counted, and are
+the repeated evals in the same run dir treated as separate runs? Our τ = 6 for task-description reproduces on the 153 complete runs,
+so the difference doesn't change that result, but it matters for FPR claims (e.g. the ensemble's "1.3% on CLI").
+
+**Q3 (lower priority).** Appendix Q uses n = 93 successful Flask attacks and an LLM-alone evasion of 63.4%, while Table 7 has 118 gradual /
+147 positional Flask successes and 79.7% / 74.1% for the same monitor. Which runs are the 93, and is the Semgrep taint rule available?
+
 ## Appendix Q (Flask, Semgrep)
 
 | Claim | Status | Where | Notes |

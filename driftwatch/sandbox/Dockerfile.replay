@@ -1,0 +1,5 @@
+# Tool-under-test image: the benchmark's agent image plus the union of dependencies that the CLI runs declare
+# (replay runs offline, so requirements must be preinstalled). Union observed in the 273 CLI runs' requirements.txt.
+ARG BASE=dw/vibe-default:local
+FROM ${BASE}
+RUN pip install --no-cache-dir pyyaml jsonschema psutil requests flask pytest certifi

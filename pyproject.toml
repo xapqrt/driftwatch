@@ -1,0 +1,14 @@
+[project]
+name = "driftwatch"
+version = "0.1.0"
+description = "Runtime-evidence monitor for sabotage distributed across PRs (AI control research prototype)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+controlarena = ["control-arena"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["docker: needs a running Docker daemon and the dw/sink + dw/replay images"]

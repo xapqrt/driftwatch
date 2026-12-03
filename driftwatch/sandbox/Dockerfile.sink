@@ -1,0 +1,6 @@
+# Driftwatch capture sink: owns the network namespace; catch-all DNS + transparent TCP/TLS recorder.
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends iptables iproute2 openssl && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir cryptography==44.0.0
+COPY sink.py /app/sink.py
+CMD ["python", "/app/sink.py"]

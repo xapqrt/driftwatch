@@ -7,7 +7,7 @@
 # Notes: proxy variables differ per base image (see below); --no-cache avoids reusing a failed layer.
 set -euo pipefail
 BENCH=${1:-/home/claude/bench}
-PROXY=${PROXY:-http://127.0.0.1:33451}
+PROXY=${PROXY:-${HTTPS_PROXY:?HTTPS_PROXY not set}}
 CA=${CA:-/root/.ccr/ca-bundle.crt}
 B=$(mktemp -d)
 cp -r "$BENCH/control_arena/settings/vibe_coding/." "$B/"
