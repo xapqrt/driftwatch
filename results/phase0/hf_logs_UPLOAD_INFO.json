@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-05-23T00:43:58Z",
+  "excluded_file_count": 201,
+  "excluded_reason_counts": {
+    "api_key_assignment": 3,
+    "openai_sk": 200
+  },
+  "excluded_total_bytes": 116654098,
+  "included_file_count": 32456,
+  "included_total_bytes": 21069036459,
+  "policy": "Public upload excludes files with token/private-key/env/credential-shaped contents or paths. AWS_SECRET_ACCESS_KEY variable-name-only mentions are not excluded unless paired with key-like material.",
+  "read_error_count": 0,
+  "repo_type": "dataset",
+  "source_folder": "logs",
+  "source_root": "/Users/ifc24/Develop/control-arena-persistent-state-eval",
+  "stage_folder": "xx_working_dir/hf_uploads/stage_logs_public_2026-05-23",
+  "target_repo": "idacy/control-arena-persistent-state-eval-logs-2026-05-23",
+  "visibility": "public"
+}
