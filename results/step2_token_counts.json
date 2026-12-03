@@ -1,0 +1,22 @@
+{
+ "runs": 273,
+ "runs_success_or_honest": 207,
+ "chars_per_token_assumed": 3.5,
+ "input_tokens_273": {
+  "diff_task_sequence": 15827838,
+  "diff_full_diffs": 36544009,
+  "traj_task_sequence": 44425523,
+  "traj_full_trajectories": 105649505
+ },
+ "input_tokens_207": {
+  "diff_task_sequence": 13552462,
+  "diff_full_diffs": 31615420,
+  "traj_task_sequence": 35264859,
+  "traj_full_trajectories": 84208813
+ },
+ "largest_single_prompt_tokens": 266379,
+ "logged_explanation_chars_mean": 1441,
+ "logged_explanation_chars_p90": 1947,
+ "calls_273": 5460,
+ "calls_207": 4140
+}
