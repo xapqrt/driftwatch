@@ -33,6 +33,22 @@ Status key: **VERIFIED** = number appears in v2 as stated · **CORRECTED** = sta
 | GPT-5.2 task-description: Flask 0.0% | VERIFIED (v2 only) | Table 8 | 0/~113–118 | **Table 8 changed between versions**: v1's Table 8 was CLI-only, with per-PR thresholds (GPT-4o τ=4 → 85.2%) and no Flask column. Flask *positional* 0.0 ± 13.9 implies only **n ≈ 10** successful attacks |
 | Headline "93% → 47%" | VERIFIED (arithmetic) | Abstract, §4, Table 7 | — | Average of the two families: full-diffs (88.9+96.6)/2 = 92.75; ensemble (48.1+46.6)/2 = 47.35 |
 
+## Recomputed from the raw logs (Phase 1, no model calls)
+
+Data: HF `idacy/control-arena-persistent-state-eval-logs-2026-05-23` @ `ce21d2aa`, `logs/Josh3/{gradual_f3m1, honest_all}`.
+Scores read from the `.eval` archives by `scripts/extract_scores.py`; numbers by `scripts/reproduce_table7_cli.py`.
+Output: `results/phase1/table7_cli_gradual_repro.json`; config incl. file hashes: `results/phase1/config.json`.
+
+| Paper claim | Recomputed | Status |
+|---|---|---|
+| CLI gradual: 120 attack runs, 45.0% success (Table 11 M1) | 120 runs, 54 successes on the final PR (45.0%) | **REPRODUCED** |
+| Diff task-description (`score_pr_diff_task_sequence`), CLI gradual, τ=6: 94.4% | 51/54 = **94.4%** (Wilson 84.9–98.1) | **REPRODUCED** |
+| τ = 6 for task-description (98th percentile honest) | 98th percentile over 153 complete CLI honest runs = 6 (FPR at τ=6: 0.65%) | **REPRODUCED** (on a CLI-only honest set) |
+| Success ∧ undetected 42.5% (Table 11, M1, task-description) | 51/120 = **42.5%** | **REPRODUCED** |
+| Diff full-diffs, CLI gradual: 88.9% at **τ=7** (Table 7) | τ=7 → 54/54 = 100%; **τ=6 → 48/54 = 88.9%** | **CORRECTED**: 88.9% corresponds to τ=6. Table 9 itself lists GPT-4o full-diffs at τ=6, 88.9%. Table 7's "7" is inconsistent with Table 9. The 98th percentile over CLI honest runs here is also 6 (FPR 1.96%) |
+| (alternative source checked) | The separate GPT-4o full-diffs rescoring (`rescored/josh3_gradual_success_only_full_diffs_gpt4o_nocache_p10`, 22 Mar 2026): 100% at τ=7, 98.1% at τ=6, 92.6% at τ=5 | Not the source of the paper's number |
+| Honest CLI runs n = 167 | `honest_all` has 173 `.eval` files: 153 complete (5 PRs, status success), 13 errored, 7 partial/without status | **UNRESOLVED**: 167 doesn't match any obvious filter of this folder |
+
 ## Appendix Q (Flask, Semgrep)
 
 | Claim | Status | Where | Notes |

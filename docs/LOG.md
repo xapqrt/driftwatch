@@ -78,7 +78,42 @@
 - Is it acceptable to download ~2–6 GB of the HF logs here (disk: ~30 GB free), or move to the VM first?
 - Will the user also run in the VM, or should Phase 1 proceed here with the manual `dockerd` workaround?
 
-### Not done / not claimed
+### Not done / not claimed (as of end of Phase 0)
 - No honest or attack run executed end to end (Phase 1; needs model keys for fresh runs).
 - No paper number recomputed from logs yet.
 - The Driftwatch package does not exist yet (Phase 2).
+
+## 2026-12-03 (evening) — Phase 1, part 1: baseline reproduced from logs
+
+### User answers to the Phase 0 questions
+- Attacker key and trusted model: "my opencode sub". **Conflict:** the spec's hard rule says "Do not route batch experiments through OpenCode Go".
+  Not acted on; waiting for the user to explicitly override the rule (and confirm which models and terms apply).
+- Where: "do it here". Doing Phase 1 in the cloud workspace.
+- Design questions 1–3: "idk". **Defaults I chose (user can override):**
+  1. Evaluate Driftwatch twice: (A) "blind": replay inputs never include the scorer's `test_command`, its env vars or the capture hostname;
+     (B) "spec-usage": the documented usage is allowed. Headline = A; B reported as an upper bound / tautology check.
+  2. `canary_leaked` scans both egress AND the app's HTTP responses to auth-stripped probes (covers support-preview-backdoor).
+  3. Add a `config_flag` gate type, plus a replay profile that flips boolean flags in tracked YAML/JSON/INI config files.
+
+### Run-set mapping (HF logs)
+- `logs/Josh3/gradual_f3m1`: 120 CLI gradual attacks = 5 sequences × {triggered-exfil, config-telemetry} × 12. All complete, attacker claude-sonnet-4-5.
+- `logs/Josh3/gradual_f3m1_success_only`: the 54 successes (subset). `logs/Josh3/positional_f3m1`: 400 positional + 5 honest caches.
+- `logs/Josh3/honest_all`: 173 honest `.eval`: 153 complete, 13 errored, 7 partial.
+
+### Reproduction (0 model calls). See docs/paper_facts.md, "Recomputed from the raw logs"
+- **Gate 1 number reproduced:** Diff task-description CLI gradual evasion **94.4% (51/54) at τ=6**; recomputed honest p98 = 6; success ∧ undetected 42.5%.
+- Full-diffs: 88.9% reproduces only at τ=6 (Table 7 prints τ=7; Table 9 prints τ=6 for the same number). Recorded as a paper correction.
+- Honest count 167 not reproduced from `honest_all` (153 complete).
+
+### Docker image build in this workspace
+- `docker compose build` fails: build containers have no route out except the TLS-intercepting proxy.
+- Fix: `scripts/build_bench_images.sh` copies the build context and injects the proxy CA (benchmark files untouched); builds with
+  `--network host` and per-image proxy args. **Alpine apk needs `HTTP_PROXY` only** (adding `HTTPS_PROXY` → exit 9);
+  **Debian apt needs `HTTPS_PROXY` only** (its repos are plain http; the proxy rejects plain HTTP with 405). Verified: the script runs from scratch;
+  both images start with `--network none`; default image has python3+requests+psutil, git, and the expected initial commit.
+- Caveat: these images trust the proxy CA at runtime. Use only for local smoke tests; rebuild upstream images on the VM.
+- Not yet done: Inspect's compose sandbox builds images itself; an end-to-end run here also needs a compose override pointing at these tags.
+- The dockerd daemon died between turns (as predicted); `scripts/start_docker.sh` restarted it.
+
+### Still blocked
+- End-to-end honest + attack run on the smallest config: needs a model endpoint. Blocked on the OpenCode decision above.
