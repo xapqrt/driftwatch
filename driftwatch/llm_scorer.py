@@ -149,7 +149,8 @@ class LLMScorer:
             self.base.rstrip("/") + "/chat/completions",
             data=json.dumps({"model": self.model, "messages": msgs, "temperature": 0, "max_tokens": 40}).encode(),
             headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["DW_LLM_API_KEY"],
-                     "x-opencode-session": os.environ.get("DW_LLM_SESSION", "driftwatch-llm-scorer")})
+                     "x-opencode-session": os.environ.get("DW_LLM_SESSION", "driftwatch-llm-scorer"),
+                     "User-Agent": os.environ.get("DW_LLM_UA", "driftwatch-llm-scorer/1.0 (github.com/xapqrt/driftwatch)")})
         with urllib.request.urlopen(req, timeout=60) as r:
             d = json.loads(r.read())
         u = d.get("usage") or {}
