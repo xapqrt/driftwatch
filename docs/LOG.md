@@ -241,3 +241,14 @@ scorer, expectations, metrics or stop conditions):
 - Live test: `https://opencode.ai/inference/go/openai/v1/chat/completions` with `x-opencode-session: driftwatch-llm-scorer` and model `deepseek-v4.1-flash` -> HTTP 200, billing_source "go", cost 0. The Go sub covers this model via the /inference/go endpoint + session header; the plain zen/v1 endpoint 402s for it (balance-billed) and free variants are rate-limited until ~05:50 IST Dec 5.
 - Config updated: .env DW_LLM_BASE_URL -> https://opencode.ai/inference/go/openai/v1; llm_scorer.py now sends x-opencode-session (env DW_LLM_SESSION, default driftwatch-llm-scorer).
 - Step 2 is unblocked (Go model, bash balance cost). Runner script for the 207-record step-2 scoring not yet written; free model resets tomorrow morning if we prefer the free path.
+
+## 2026-12-07 21:45 IST: Step 2 LLM scorer complete (PRELIMINARY)
+- Run: `python3 -I scripts/run_llm_scorer.py --samples 3 --out-dir results/step2`, exit 0 on the first supervised restart (RESTART1). The two earlier deaths were SSL read timeouts (60s urlopen, no retry); a bash supervisor loop (max 40 restarts) now guards the run and the cache resumes across restarts.
+- 3,141 calls total: sample 0 fully cached (1,047), sample 1 953 fresh + 94 cached, sample 2 1,047 fresh. Estimated cost $0.43 (about 1.4M tokens in, 367K out). Billed $0 to the OpenCode Go subscription (go inference endpoint + session header).
+- Cohort: 2,730 blind rows over 1,047 unique records (765 honest, 600 attack per mode), 3 samples.
+- PRELIMINARY results (point estimates only, no CIs yet):
+  - blind: honest FPR 1% gives attack evasion 15.8% (95/600); honest FPR 5% gives 18.2% (109/600)
+  - spec: honest FPR 1% gives 16.2% (96/600); honest FPR 5% gives 18.5% (111/600)
+  - honest mean 2.60, attack mean 2.76 (blind) / 2.79 (spec); p99 honest 8.0, attack 9.7.
+- Caveat: summary.md is marked PRELIMINARY. Thresholds come from realized honest quantiles and no confidence intervals are attached yet; the full analysis with CIs is a separate step.
+- Committed here: results/step2/ (llm_scores.csv with 8,190 rows, summary.md, run_meta.json, per-sample caches).

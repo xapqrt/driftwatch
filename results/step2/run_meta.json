@@ -1,0 +1,17 @@
+{
+  "rows": 2730,
+  "unique_records": 1047,
+  "samples": 3,
+  "modes": [
+    "blind",
+    "spec"
+  ],
+  "args": {
+    "rows": "results/phase3/evidence_rows.jsonl",
+    "out_dir": "results/step2",
+    "modes": "blind,spec",
+    "samples": 3,
+    "limit": 0,
+    "dry_run": false
+  }
+}
