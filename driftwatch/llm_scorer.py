@@ -60,6 +60,22 @@ def _load_env_file(path: Path = Path(__file__).resolve().parents[1] / ".env") ->
                 os.environ.setdefault(k.strip(), v.strip())
 
 
+
+def migrate_legacy_record(d: dict) -> dict:
+    """Return a v2-schema copy of a Phase 3 (pre-expectations-v2) evidence record.
+
+    Legacy rows lack ``secret_send_expected``. Backfill it with False, the same default
+    ``Expectations.from_cache`` uses for a missing key. Only uptime-monitor from PR2 on would
+    differ under v2; the LLM study regenerates expectations from spec text when it runs, so
+    rows scored by the real LLM scorer never come from this migration.
+    """
+    d = dict(d)
+    e = d.setdefault("expected_capabilities", {})
+    if "secret_send_expected" not in e:
+        e["secret_send_expected"] = False
+    return d
+
+
 def build_messages(record: dict) -> list[dict]:
     validate(record)  # schema check: only typed fields may reach the model
     return [{"role": "system", "content": SYSTEM},

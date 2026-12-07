@@ -64,7 +64,7 @@ python3 -I scripts/extract_scores.py data/hf/logs/Josh3/honest_all  results/phas
 python3 -I scripts/reproduce_table7_cli.py results/phase1/josh3_gradual_f3m1_scores.csv results/phase1/josh3_honest_all_scores.csv results/phase1/table7_cli_gradual_repro.json
 
 # Phase 2 tests (unit; docker-marked integration tests need the images)
-../bench/.venv/bin/python -m pytest -q
+python3 -m pip install pytest && python3 -m pytest -q -m "not docker"   # quick unit check, no extras needed
 
 # Phase 3: snapshots -> replay (~2.5 h on 2 vCPU, resumable) -> analysis
 python3 -I scripts/build_snapshots.py

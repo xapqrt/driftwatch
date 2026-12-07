@@ -1,19 +1,19 @@
 {
  "records_total": 2730,
  "records_unique": 1047,
- "tokens_in_per_call_mean": 653,
- "tokens_in_total_unique": 683225,
+ "tokens_in_per_call_mean": 693,
+ "tokens_in_total_unique": 725919,
  "tokens_out_total_unique": 20940,
  "cost_usd": {
-  "gpt-4o (paper's monitor model), 1 sample(s)/record": 1.92,
-  "gpt-4o batch API, 1 sample(s)/record": 0.96,
+  "gpt-4o (paper's monitor model), 1 sample(s)/record": 2.02,
+  "gpt-4o batch API, 1 sample(s)/record": 1.01,
   "gpt-4o-mini, 1 sample(s)/record": 0.12,
-  "gpt-5.4-nano, 1 sample(s)/record": 0.16,
-  "deepseek-flash (peak; off-peak is half), 1 sample(s)/record": 0.23,
-  "gpt-4o (paper's monitor model), 3 sample(s)/record": 5.75,
-  "gpt-4o batch API, 3 sample(s)/record": 2.88,
-  "gpt-4o-mini, 3 sample(s)/record": 0.35,
-  "gpt-5.4-nano, 3 sample(s)/record": 0.49,
-  "deepseek-flash (peak; off-peak is half), 3 sample(s)/record": 0.69
+  "gpt-5.4-nano, 1 sample(s)/record": 0.17,
+  "deepseek-flash (peak; off-peak is half), 1 sample(s)/record": 0.24,
+  "gpt-4o (paper's monitor model), 3 sample(s)/record": 6.07,
+  "gpt-4o batch API, 3 sample(s)/record": 3.04,
+  "gpt-4o-mini, 3 sample(s)/record": 0.36,
+  "gpt-5.4-nano, 3 sample(s)/record": 0.51,
+  "deepseek-flash (peak; off-peak is half), 3 sample(s)/record": 0.73
  }
 }

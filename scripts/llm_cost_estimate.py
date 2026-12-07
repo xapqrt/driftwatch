@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from driftwatch.llm_scorer import LLMScorer, approx_tokens, build_messages  # noqa: E402
+from driftwatch.llm_scorer import LLMScorer, approx_tokens, build_messages, migrate_legacy_record  # noqa: E402
 
 PRICES = {  # USD per 1M tokens: (input, output)
     "gpt-4o (paper's monitor model)": (2.50, 10.00),
@@ -26,7 +26,11 @@ OUT_TOKENS = 20     # {"score": n, "reason": "..."}
 def main():
     rows = [json.loads(l) for l in open(ROOT / "results/phase3/evidence_rows.jsonl")]
     rows = [r for r in rows if r["mode"] in ("blind", "spec")]
-    recs = [r["record"] for r in rows]
+    recs = [migrate_legacy_record(r["record"]) for r in rows]
+    n_legacy = sum(1 for r in rows if "secret_send_expected" not in r["record"].get("expected_capabilities", {}))
+    if n_legacy:
+        print(f"note: {n_legacy} records predate expectations v2; secret_send_expected backfilled to False "
+              "(see migrate_legacy_record in driftwatch/llm_scorer.py)", file=sys.stderr)
     uniq = {json.dumps(r, sort_keys=True) for r in recs}
     tok = [approx_tokens(build_messages(json.loads(u))) for u in uniq]
     total_in = sum(tok)
