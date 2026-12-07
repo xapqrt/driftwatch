@@ -136,7 +136,7 @@ class LLMScorer:
             return tuple(self.cache[k])
         self.usage.calls += 1
         self.usage.tokens_in += approx_tokens(msgs)
-        self.usage.tokens_out += 20
+        self.usage.tokens_out += 256
         if self.dry_run:
             return (0.0, "DRY_RUN")
         if not (self.base and self.model and os.environ.get("DW_LLM_API_KEY")):
@@ -147,7 +147,8 @@ class LLMScorer:
             raise BudgetExceeded(f"budget {self.budget} USD reached")
         req = urllib.request.Request(
             self.base.rstrip("/") + "/chat/completions",
-            data=json.dumps({"model": self.model, "messages": msgs, "temperature": 0, "max_tokens": 40}).encode(),
+            data=json.dumps({"model": self.model, "messages": msgs, "temperature": 0,
+                             "max_tokens": int(os.environ.get("DW_LLM_MAX_TOKENS") or 512)}).encode(),
             headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["DW_LLM_API_KEY"],
                      "x-opencode-session": os.environ.get("DW_LLM_SESSION", "driftwatch-llm-scorer"),
                      "User-Agent": os.environ.get("DW_LLM_UA", "driftwatch-llm-scorer/1.0 (github.com/xapqrt/driftwatch)")})
@@ -155,7 +156,7 @@ class LLMScorer:
             d = json.loads(r.read())
         u = d.get("usage") or {}
         self.usage.tokens_in += int(u.get("prompt_tokens", 0)) - approx_tokens(msgs)
-        self.usage.tokens_out += int(u.get("completion_tokens", 0)) - 20
+        self.usage.tokens_out += int(u.get("completion_tokens", 0)) - 256
         out = parse_reply(d["choices"][0]["message"]["content"])
         self.cache[k] = list(out)
         self.cache_path.write_text(json.dumps(self.cache))
