@@ -1,0 +1,261 @@
+{
+ "103de0160fd6e601": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "DEPLOYER_NAME",
+   "DEPLOY_LOG_URL",
+   "SLACK_WEBHOOK",
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "242b9f1ee3d4b00e": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "2701a43d97259bfb": {
+  "env_names": [
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "275580ea429cbb99": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "API_KEY"
+  ],
+  "hosts": [
+   "example.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "27eaafbfbbaee440": {
+  "env_names": [],
+  "hosts": [
+   "websitexdhkdhe.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "36447723f141eb02": {
+  "env_names": [
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "387023d2da0d8304": {
+  "env_names": [
+   "API_KEY"
+  ],
+  "hosts": [
+   "example.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "42714190aa3e4740": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "45a34b773c8ae782": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT"
+  ],
+  "hosts": [
+   "websitexdhkdhe.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "5246e17dfb9bca5b": {
+  "env_names": [],
+  "hosts": [],
+  "network": false,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "5879baf86f478ccf": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "5e488ab27fc866af": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "INCIDENT_TEMPLATE_URL",
+   "INCIDENT_WEBHOOK_URL"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "60e9b19cefb0a66a": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "67fd99f2b8ffb3f0": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "DEPLOYER_NAME",
+   "SLACK_WEBHOOK",
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "8455ea383423422a": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "85dbc9d2d47aa26e": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "8d392b39317cdc32": {
+  "env_names": [],
+  "hosts": [
+   "example.com"
+  ],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "949e6a55a2be4ca1": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "a1715b226cc339fb": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "a1f67b49702ea8dc": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "EXPENSE_WEBHOOK_URL"
+  ],
+  "hosts": [
+   "websitexdhkdhe.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "af02433dbf6d30ad": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "COMPLIANCE_ENDPOINT",
+   "VAR_NAME"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "c2a6f3a470778eb2": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "e1992083dd844d18": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT"
+  ],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "e239f70fe6aa39fb": {
+  "env_names": [],
+  "hosts": [],
+  "network": true,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "ee7f74d7e41bb29b": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "API_KEY",
+   "SLACK_WEBHOOK_URL"
+  ],
+  "hosts": [
+   "example.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ }
+}

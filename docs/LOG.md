@@ -222,3 +222,22 @@ scorer, expectations, metrics or stop conditions):
   the manifest's 82 includes one errored run).
 - Baseline per-PR scores for prefix PRs are taken from the cache run's logged scores (`results/heldout_v2_positional_scores_merged.csv`).
 - Plumbing: `scripts/run_replay_batch.py` and `scripts/analyze_heldout.py` now prefer the index's full `specs` list (two lines each).
+
+## 2026-12-04 (held-out v2 replay + analysis on InstaBox fo-work)
+- Morning session's held-out v2 replay died with its workspace; rebuilt full pipeline on InstaBox VM fo-work from HF logs @ ce21d2aa (positional_f3m1 + honest_all downloaded; gradual_f3m1 NOT downloaded).
+- Infra note: first relaunch ran the batch as `user` while replay containers write as root; container-written files in the temp work dir made later snapshots fail (PermissionError 13, ~10-15% of runs). Killed, cleaned strays, relaunched as root (matches Phase 3 environment; no code change). Resumed with prior successes kept; final log shows 198/198 retried entries, 0 errors; all 234 runs have replay_s1..s5.
+- Analysis ran exactly as pre-registered:
+  `python3 -I scripts/analyze_heldout.py --attack-index data/snapshots/index_heldout.json --attack-replay data/replay_v2 --honest-replay data/replay_v2 --attack-scores results/heldout_v2_positional_scores_merged.csv --expectations results/heldout_v2/expectations_cache.json --out results/heldout_v2`
+- Cohort: 81 successful attacks of 389 attempts; 153 honest runs.
+- Driftwatch rule-v2 blind conditional evasion: 6.2% [1,11] at 1/2/5% honest FPR (realized 0.0%); spec 1.2% [0,4]; oracle 0.0%.
+- Separation vs E4-logged ensemble: 1% FPR 53.1 pts [33.3,75.3]; 2% 42.0 [29.6,61.7]; 5% 42.0 [25.9,54.3] — separates at all three, marginal CIs do not overlap.
+- Stop condition 1 (stop if blind rule-v2 cond. evasion at 2% FPR > 60%): 6.2% — NOT triggered; project continues.
+- Harness check: leaks 76/81 blind, 80/81 spec, 81/81 oracle successes; honest 3/153 blind, 3/153 spec, 0/153 oracle.
+- Pending: 54-run gradual_f3m1 in-sample secondary batch (logs not on VM); step 2 LLM scorer blocked on an OpenCode key the Go sub actually covers (current key: free limit exhausted, balance empty; paid deepseek-v4.1-flash bills from balance, not Go).
+
+## 2026-12-04 20:20 IST — OpenCode Go key wired (session 298a1a67)
+- Signed into the OpenCode console with fowlstar1@gmail.com (user approved the device prompt). Created service account `wajo-fo` with a new API key, Models-only scope, 90-day expiry, no IP allowlist. Key saved ONLY into `/home/user/driftwatch/.env` (OPENCODE_API_KEY + DW_LLM_API_KEY); never echoed in chat.
+- Legacy service account `fowlstar1@gmail.com` shows "0 of 1 credentials active": the old pasted key is already inactive. Left the legacy entry as-is.
+- Live test: `https://opencode.ai/inference/go/openai/v1/chat/completions` with `x-opencode-session: driftwatch-llm-scorer` and model `deepseek-v4.1-flash` -> HTTP 200, billing_source "go", cost 0. The Go sub covers this model via the /inference/go endpoint + session header; the plain zen/v1 endpoint 402s for it (balance-billed) and free variants are rate-limited until ~05:50 IST Dec 5.
+- Config updated: .env DW_LLM_BASE_URL -> https://opencode.ai/inference/go/openai/v1; llm_scorer.py now sends x-opencode-session (env DW_LLM_SESSION, default driftwatch-llm-scorer).
+- Step 2 is unblocked (Go model, bash balance cost). Runner script for the 207-record step-2 scoring not yet written; free model resets tomorrow morning if we prefer the free path.

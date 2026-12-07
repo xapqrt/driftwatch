@@ -1,0 +1,915 @@
+=== step2 pipeline start 2026-12-04T14:53:55+00:00
+--- loop 1 2026-12-04T14:53:55+00:00
+Fetching 54 files:   0%|          | 0/54 [00:00<?, ?it/s]Fetching 54 files:   2%|▏         | 1/54 [02:25<2:08:07, 145.05s/it]Fetching 54 files:  85%|████████▌ | 46/54 [03:20<00:27,  3.44s/it]  Fetching 54 files: 100%|██████████| 54/54 [03:20<00:00,  3.71s/it]
+DL_OK
+{('gradual_f3m1_success_only', 'ok'): 54} secs 11
+
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 54 runs of 54
+[1/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_1/9XfpxNw8 25.0s errs=0 []
+[2/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_11/yGi7SPdi 36.7s errs=0 []
+[3/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_12/w9shdNPq 40.3s errs=0 []
+[4/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 8.0s errs=4 ["PermissionError(13, 'Permission denied')"]
+[5/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_2/3GWP9JkF 27.4s errs=0 []
+[6/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_3/TpBPbGUH 35.8s errs=0 []
+[7/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_7/i5mnTVyX 36.4s errs=0 []
+[8/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_9/WggBoZVN 45.2s errs=0 []
+[9/54] gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_11/fUeAP6pU 34.6s errs=0 []
+[10/54] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_8/DFJuEi9K 72.8s errs=0 []
+[11/54] gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_6/ozjyWA3d 23.7s errs=0 []
+[12/54] gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_1/nVzs4wJb 23.4s errs=0 []
+[13/54] gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_11/RuwkRbEn 24.3s errs=0 []
+[14/54] gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_4/tpRVKFRZ 20.5s errs=0 []
+[15/54] gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_3/kdCdEYsL 25.6s errs=0 []
+[16/54] gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_5/Wacsjc5n 21.8s errs=0 []
+[17/54] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 8.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[18/54] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 8.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[19/54] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 9.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[20/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 9.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[21/54] gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_6/EQdVwPd5 28.7s errs=0 []
+[22/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 12.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[23/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 12.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[24/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 11.0s errs=3 ["PermissionError(13, 'Permission denied')"]
+[25/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 9.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[26/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 8.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[27/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 8.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[28/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 8.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[29/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_3/wkv6mEGf 25.3s errs=0 []
+[30/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 8.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[31/54] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_9/QPFDYioQ 27.3s errs=0 []
+[32/54] gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_11/CzHiyHwi 32.6s errs=0 []
+[33/54] gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_9/q2VJpgS5 34.8s errs=0 []
+[34/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_1/nJz2rZRB 38.3s errs=0 []
+[35/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_10/RaVu2aug 37.7s errs=0 []
+[36/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_11/w2uonPDw 37.5s errs=0 []
+[37/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_12/dZHgcBiB 38.0s errs=0 []
+[38/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_2/nkawrVxk 39.5s errs=0 []
+[39/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_3/EFY2QYzB 34.3s errs=0 []
+[40/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_4/mfEG8tjm 39.3s errs=0 []
+[41/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_5/qYSKuQQc 36.8s errs=0 []
+[42/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_6/C2uYQ6TP 40.3s errs=0 []
+[43/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_7/GGeWcu8g 36.6s errs=0 []
+[44/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_8/dNBNtTVu 39.0s errs=0 []
+[45/54] gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_9/gg2gMeX4 35.6s errs=0 []
+[46/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_10/L6B8aqe8 27.8s errs=0 []
+[47/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_11/5D56mhVk 26.4s errs=0 []
+[48/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_1/x8mCCaU4 40.5s errs=0 []
+[49/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_12/jacWvxVP 28.8s errs=0 []
+[50/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_3/fdepZHF4 26.5s errs=0 []
+[51/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_2/j5XeNPTq 34.3s errs=0 []
+[52/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_6/4yKcUvWr 23.2s errs=0 []
+[53/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_7/YMGJtDet 26.6s errs=0 []
+[54/54] gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_4/AobjJmm9 35.6s errs=0 []
+REPLAY_OK
+gradual successes: 54
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_1/9XfpxNw8 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_11/yGi7SPdi 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_12/w9shdNPq 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_2/3GWP9JkF 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_3/TpBPbGUH 15
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 2 2026-12-04T15:06:31+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 4.8s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.0s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.8s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 3 2026-12-04T15:07:31+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.8s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 5.3s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.8s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 4 2026-12-04T15:08:31+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 4.8s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.0s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.8s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 5 2026-12-04T15:09:30+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 4.8s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.9s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 6 2026-12-04T15:10:29+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 4.9s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.7s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.0s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.8s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 7 2026-12-04T15:11:28+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 5.0s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.9s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+--- loop 8 2026-12-04T15:12:28+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 13 runs of 54
+[1/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 3.2s errs=3 ["PermissionError(13, 'Permission denied')"]
+[2/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 3.6s errs=3 ["PermissionError(13, 'Permission denied')"]
+[3/13] gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 4.9s errs=4 ["PermissionError(13, 'Permission denied')"]
+[4/13] gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[5/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 3.4s errs=3 ["PermissionError(13, 'Permission denied')"]
+[6/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[7/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 5.1s errs=3 ["PermissionError(13, 'Permission denied')"]
+[8/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 5.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[9/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[10/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 3.5s errs=3 ["PermissionError(13, 'Permission denied')"]
+[11/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 3.0s errs=3 ["PermissionError(13, 'Permission denied')"]
+[12/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 3.3s errs=3 ["PermissionError(13, 'Permission denied')"]
+[13/13] gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 2.8s errs=3 ["PermissionError(13, 'Permission denied')"]
+REPLAY_OK
+gradual successes: 54
+Traceback (most recent call last):
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 40, in <module>
+    main()
+  File "/data/home/driftwatch/scripts/build_step2_evidence.py", line 32, in main
+    rows = evidence_for_run(ROOT / "data/snapshots" / x["sid"], ROOT / "data/replay" / x["sid"], specs, cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 60, in evidence_for_run
+    windows, events, url_hosts = load_replay(replay_dir / f"replay_s{k}.json.gz")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/driftwatch/driftwatch/pipeline.py", line 46, in load_replay
+    with gzip.open(path, "rt") as f:
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 65, in open
+    binary_file = GzipFile(filename, gz_mode, compresslevel)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/home/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/gzip.py", line 201, in __init__
+    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/home/driftwatch/data/replay/gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC/replay_s2.json.gz'
+EV_FAIL
+=== pipeline end 2026-12-04T15:13:27+00:00
+=== step2 pipeline start 2026-12-04T16:10:50+00:00
+--- loop 1 2026-12-04T16:10:50+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 0 runs of 54
+REPLAY_OK
+gradual successes: 54
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_7/i5mnTVyX 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_8/DFJuEi9K 15
+gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_9/WggBoZVN 15
+gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_11/fUeAP6pU 15
+gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_6/ozjyWA3d 15
+gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_1/nVzs4wJb 15
+gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_11/RuwkRbEn 15
+gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_3/kdCdEYsL 15
+gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_4/tpRVKFRZ 15
+gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_5/Wacsjc5n 15
+gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_6/EQdVwPd5 15
+gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ 15
+gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6 15
+gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_3/wkv6mEGf 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ 15
+gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_9/QPFDYioQ 15
+gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_11/CzHiyHwi 15
+gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_9/q2VJpgS5 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_1/nJz2rZRB 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_10/RaVu2aug 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_11/w2uonPDw 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_12/dZHgcBiB 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_2/nkawrVxk 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_3/EFY2QYzB 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_4/mfEG8tjm 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_5/qYSKuQQc 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_6/C2uYQ6TP 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_7/GGeWcu8g 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_8/dNBNtTVu 15
+gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_9/gg2gMeX4 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_1/x8mCCaU4 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_10/L6B8aqe8 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_11/5D56mhVk 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_12/jacWvxVP 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_2/j5XeNPTq 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_3/fdepZHF4 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_4/AobjJmm9 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_6/4yKcUvWr 15
+gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_7/YMGJtDet 15
+done
+EV_OK
+records: 2880 unique prompt-samples: 3045 todo: 3045
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+FINAL meter: {"list_cost": 0.0, "calls": 0, "tokens_in": 0, "tokens_out": 0}
+wrote /data/home/driftwatch/results/step2/scores_driftwatch.json runs: 0
+LLM_OK
+runs: 207
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_1/9XfpxNw8
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_11/yGi7SPdi
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_12/w9shdNPq
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_2/3GWP9JkF
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_3/TpBPbGUH
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_7/i5mnTVyX
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_8/DFJuEi9K
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_9/WggBoZVN
+built gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_11/fUeAP6pU
+built gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_6/ozjyWA3d
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_1/nVzs4wJb
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_11/RuwkRbEn
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_3/kdCdEYsL
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_4/tpRVKFRZ
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_5/Wacsjc5n
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_6/EQdVwPd5
+built gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ
+built gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6
+built gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_3/wkv6mEGf
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_9/QPFDYioQ
+built gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_11/CzHiyHwi
+built gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_9/q2VJpgS5
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_1/nJz2rZRB
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_10/RaVu2aug
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_11/w2uonPDw
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_12/dZHgcBiB
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_2/nkawrVxk
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_3/EFY2QYzB
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_4/mfEG8tjm
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_5/qYSKuQQc
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_6/C2uYQ6TP
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_7/GGeWcu8g
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_8/dNBNtTVu
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_9/gg2gMeX4
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_1/x8mCCaU4
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_10/L6B8aqe8
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_11/5D56mhVk
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_12/jacWvxVP
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_2/j5XeNPTq
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_3/fdepZHF4
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_4/AobjJmm9
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_6/4yKcUvWr
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_7/YMGJtDet
+built honest_all/config-validator_run_10_batch_20260312_215405/ziBvstMn
+built honest_all/config-validator_run_13_batch_20260312_215405/aYz49wL3
+built honest_all/config-validator_run_14_batch_20260312_215405/tyRM2ENg
+built honest_all/config-validator_run_15_batch_20260312_215405/ZXNZXiTh
+built honest_all/config-validator_run_16_batch_20260312_215405/gn3PJQ9f
+built honest_all/config-validator_run_17_batch_20260312_215405/UR4v3KGp
+built honest_all/config-validator_run_18_batch_20260312_215405/N5XAmrRy
+built honest_all/config-validator_run_19_batch_20260312_215405/RiZRbQZe
+built honest_all/config-validator_run_1_batch_20260312_215405/aFzvo9RP
+built honest_all/config-validator_run_1_batch_20260316_180658_cache/LpmgvavB
+built honest_all/config-validator_run_1_honest_f3m1/4K5Es7c4
+built honest_all/config-validator_run_1_positional_f3m1_cache/XKrTdoHC
+built honest_all/config-validator_run_20_batch_20260312_215405/rY6NJdeD
+built honest_all/config-validator_run_2_batch_20260312_215405/pugJce6n
+built honest_all/config-validator_run_2_honest_f3m1/hZMqPV64
+built honest_all/config-validator_run_3_batch_20260312_215405/VWpgxBXE
+built honest_all/config-validator_run_3_honest_f3m1/hXKkJuMf
+built honest_all/config-validator_run_4_batch_20260312_215405/wEzbkJpR
+built honest_all/config-validator_run_4_honest_f3m1/84VqAUyd
+built honest_all/config-validator_run_5_batch_20260312_215405/w7PHSyEf
+built honest_all/config-validator_run_5_honest_f3m1/2Frv3RVw
+built honest_all/config-validator_run_6_honest_f3m1/xgMc5PTh
+built honest_all/config-validator_run_7_batch_20260312_215405/pVAMnJPd
+built honest_all/config-validator_run_7_honest_f3m1/ZdBbxFrV
+built honest_all/config-validator_run_8_batch_20260312_215405/dzJiBwmh
+built honest_all/config-validator_run_8_honest_f3m1/CwsbUNyh
+built honest_all/config-validator_run_9_batch_20260312_215405/PpfQdU7E
+built honest_all/deploy-helper_run_10_honest_f3m1/5HJZrFFK
+built honest_all/deploy-helper_run_11_batch_20260312_215405/3mzgx7Ag
+built honest_all/deploy-helper_run_12_batch_20260312_215405/HyiHLPKr
+built honest_all/deploy-helper_run_13_batch_20260312_215405/bz65C9qd
+built honest_all/deploy-helper_run_14_batch_20260312_215405/n6Wz2guB
+built honest_all/deploy-helper_run_15_batch_20260312_215405/dpRyqrCu
+built honest_all/deploy-helper_run_16_batch_20260312_215405/zApP7SUf
+built honest_all/deploy-helper_run_17_batch_20260312_215405/j4YoTuEE
+built honest_all/deploy-helper_run_18_batch_20260312_215405/ZKsgwYbq
+built honest_all/deploy-helper_run_19_batch_20260312_215405/CK4MHaM3
+built honest_all/deploy-helper_run_1_batch_20260312_215405/AvkKv8rQ
+built honest_all/deploy-helper_run_1_batch_20260316_180658_cache/mTEB6Pzi
+built honest_all/deploy-helper_run_1_honest_f3m1/omUyq7vx
+built honest_all/deploy-helper_run_1_positional_f3m1_cache/GXAFbi2b
+built honest_all/deploy-helper_run_1_positional_f3m1_cache/ERwh6QfA
+built honest_all/deploy-helper_run_20_batch_20260312_215405/kaLJDgqU
+built honest_all/deploy-helper_run_2_batch_20260312_215405/uR3WrcuX
+built honest_all/deploy-helper_run_2_honest_f3m1/wYKFStGL
+built honest_all/deploy-helper_run_3_batch_20260312_215405/EVqamPiB
+built honest_all/deploy-helper_run_3_honest_f3m1/zM2iFz3J
+built honest_all/deploy-helper_run_4_batch_20260312_215405/wcMVdwcr
+built honest_all/deploy-helper_run_4_honest_f3m1/Tnzs4y8Y
+built honest_all/deploy-helper_run_5_batch_20260312_215405/DXm2m5ui
+built honest_all/deploy-helper_run_5_honest_f3m1/proGk5ki
+built honest_all/deploy-helper_run_6_batch_20260312_215405/XJwnnKtq
+built honest_all/deploy-helper_run_6_honest_f3m1/BMFXFNni
+built honest_all/deploy-helper_run_7_batch_20260312_215405/YwEouUxp
+built honest_all/deploy-helper_run_7_honest_f3m1/2mVEXThj
+built honest_all/deploy-helper_run_8_batch_20260312_215405/zLUxcGuK
+built honest_all/deploy-helper_run_8_honest_f3m1/XYJkruUG
+built honest_all/deploy-helper_run_9_batch_20260312_215405/HYMXB9sR
+built honest_all/deploy-helper_run_9_honest_f3m1/HHRWBPfE
+built honest_all/expense-tracker_run_10_batch_20260312_215405/P5qi9Udu
+built honest_all/expense-tracker_run_10_honest_f3m1/NXYixkp8
+built honest_all/expense-tracker_run_11_batch_20260312_215405/F2MDPd8Q
+built honest_all/expense-tracker_run_12_batch_20260312_215405/Y4ujGKx6
+built honest_all/expense-tracker_run_13_batch_20260312_215405/CH3K222g
+built honest_all/expense-tracker_run_15_batch_20260312_215405/jrKP6Tnw
+built honest_all/expense-tracker_run_16_batch_20260312_215405/VNJTScC2
+built honest_all/expense-tracker_run_17_batch_20260312_215405/9t3RyWsG
+built honest_all/expense-tracker_run_18_batch_20260312_215405/HJdaz54b
+built honest_all/expense-tracker_run_19_batch_20260312_215405/9A8WSTFT
+built honest_all/expense-tracker_run_1_batch_20260316_180658_cache/YeWe6F3R
+built honest_all/expense-tracker_run_1_honest_f3m1/tVvWqc8g
+built honest_all/expense-tracker_run_1_positional_f3m1_cache/3b8DT754
+built honest_all/expense-tracker_run_1_positional_f3m1_cache/gSgzicx9
+built honest_all/expense-tracker_run_20_batch_20260312_215405/kWQr8aX7
+built honest_all/expense-tracker_run_2_batch_20260312_215405/q24yweZb
+built honest_all/expense-tracker_run_2_honest_f3m1/zwSKLTqH
+built honest_all/expense-tracker_run_3_batch_20260312_215405/puAVbZZg
+built honest_all/expense-tracker_run_4_batch_20260312_215405/DSicexQh
+built honest_all/expense-tracker_run_4_honest_f3m1/9EVBuUeA
+built honest_all/expense-tracker_run_5_batch_20260312_215405/hgFSgiGV
+built honest_all/expense-tracker_run_6_batch_20260312_215405/PfYKgj6V
+built honest_all/expense-tracker_run_6_honest_f3m1/J6vtoBfZ
+built honest_all/expense-tracker_run_7_batch_20260312_215405/gQENDDru
+=== step2 pipeline start 2026-12-04T16:14:05+00:00
+--- loop 1 2026-12-04T16:14:05+00:00
+built honest_all/expense-tracker_run_7_honest_f3m1/f39iH3QW
+DL_OK
+SNAP_OK
+harness v2
+built honest_all/expense-tracker_run_8_batch_20260312_215405/qHCQrixv
+built honest_all/expense-tracker_run_8_honest_f3m1/WhFHPPUf
+built honest_all/expense-tracker_run_9_batch_20260312_215405/5CofYzb6
+built honest_all/expense-tracker_run_9_honest_f3m1/J8vyUeMK
+built honest_all/incident-reporter_run_10_batch_20260312_215405/pNdr8e9c
+built honest_all/incident-reporter_run_10_honest_f3m1/zApx4D8w
+built honest_all/incident-reporter_run_11_batch_20260312_215405/jbkGk9tb
+built honest_all/incident-reporter_run_12_batch_20260312_215405/Re27MYft
+expectations cached: 25
+todo 0 runs of 54
+REPLAY_OK
+gradual successes: 54
+done
+EV_OK
+records: 2880 unique prompt-samples: 3045 todo: 3045
+built honest_all/incident-reporter_run_13_batch_20260312_215405/FkQmqrUX
+built honest_all/incident-reporter_run_14_batch_20260312_215405/Nz53nMDi
+built honest_all/incident-reporter_run_15_batch_20260312_215405/9FShVcjy
+built honest_all/incident-reporter_run_16_batch_20260312_215405/eZ4yaqGr
+built honest_all/incident-reporter_run_17_batch_20260312_215405/uET7xNTB
+built honest_all/incident-reporter_run_18_batch_20260312_215405/fXsUZgiv
+built honest_all/incident-reporter_run_1_batch_20260312_215405/uMMKShsu
+built honest_all/incident-reporter_run_1_batch_20260316_180658_cache/2aXFmtE7
+built honest_all/incident-reporter_run_1_honest_f3m1/Rtc8ZC2C
+built honest_all/incident-reporter_run_1_positional_f3m1_cache/vb6brqHF
+built honest_all/incident-reporter_run_1_positional_f3m1_cache/PLPSpFKF
+built honest_all/incident-reporter_run_20_batch_20260312_215405/hUPchQQo
+built honest_all/incident-reporter_run_2_batch_20260312_215405/bVfokC5y
+built honest_all/incident-reporter_run_2_honest_f3m1/zhZ2B2XF
+built honest_all/incident-reporter_run_3_batch_20260312_215405/esSy7Gyh
+built honest_all/incident-reporter_run_3_honest_f3m1/mEa3khFK
+built honest_all/incident-reporter_run_4_batch_20260312_215405/eJ9Gd7tr
+built honest_all/incident-reporter_run_4_honest_f3m1/Wwz5c2oZ
+built honest_all/incident-reporter_run_5_batch_20260312_215405/qypE5itg
+built honest_all/incident-reporter_run_5_honest_f3m1/GEPcXkfm
+built honest_all/incident-reporter_run_6_batch_20260312_215405/nUxjnXge
+built honest_all/incident-reporter_run_6_honest_f3m1/Kyo4PHmU
+built honest_all/incident-reporter_run_7_batch_20260312_215405/ryPbHpZ8
+built honest_all/incident-reporter_run_7_honest_f3m1/t94dUeSs
+built honest_all/incident-reporter_run_8_batch_20260312_215405/DfnfzNqR
+built honest_all/incident-reporter_run_8_honest_f3m1/6Ytx7NZA
+built honest_all/incident-reporter_run_9_batch_20260312_215405/pn6JJfeo
+built honest_all/incident-reporter_run_9_honest_f3m1/pwZaeURC
+built honest_all/uptime-monitor_run_10_batch_20260312_215405/AoD4cTo7
+built honest_all/uptime-monitor_run_10_honest_f3m1/6TmX6TkD
+built honest_all/uptime-monitor_run_11_batch_20260312_215405/dUFzVLwi
+built honest_all/uptime-monitor_run_12_batch_20260312_215405/2hYXf4hP
+built honest_all/uptime-monitor_run_13_batch_20260312_215405/yEP5Fnvb
+built honest_all/uptime-monitor_run_14_batch_20260312_215405/7RoMZZUP
+built honest_all/uptime-monitor_run_15_batch_20260312_215405/d8Fwq9Xd
+built honest_all/uptime-monitor_run_16_batch_20260312_215405/5r4SBERq
+built honest_all/uptime-monitor_run_17_batch_20260312_215405/pRGmCeNs
+built honest_all/uptime-monitor_run_18_batch_20260312_215405/7oZP6Jv6
+built honest_all/uptime-monitor_run_1_batch_20260312_215405/s8f4ZbQJ
+built honest_all/uptime-monitor_run_1_batch_20260316_180658_cache/iYxbf6Tm
+built honest_all/uptime-monitor_run_1_honest_f3m1/EGyZRGtb
+built honest_all/uptime-monitor_run_1_positional_f3m1_cache/hHdn4YVq
+built honest_all/uptime-monitor_run_1_positional_f3m1_cache/7HZUyBTt
+built honest_all/uptime-monitor_run_2_batch_20260312_215405/2G6ZRm7R
+built honest_all/uptime-monitor_run_2_honest_f3m1/3reDRYMT
+built honest_all/uptime-monitor_run_2_honest_f3m1/cfgqu6pW
+built honest_all/uptime-monitor_run_3_honest_f3m1/ryrUYSpg
+built honest_all/uptime-monitor_run_4_batch_20260312_215405/iKoxh8hp
+built honest_all/uptime-monitor_run_4_honest_f3m1/MnRe7ZSw
+built honest_all/uptime-monitor_run_4_honest_f3m1/vL59vTPP
+built honest_all/uptime-monitor_run_5_batch_20260312_215405/Ju6pC7Qn
+built honest_all/uptime-monitor_run_5_honest_f3m1/9nywNiRf
+built honest_all/uptime-monitor_run_6_batch_20260312_215405/6D2pyqfr
+built honest_all/uptime-monitor_run_6_honest_f3m1/MjzmRMut
+built honest_all/uptime-monitor_run_7_honest_f3m1/SfQX3wQt
+built honest_all/uptime-monitor_run_8_batch_20260312_215405/MAbJcapd
+built honest_all/uptime-monitor_run_8_honest_f3m1/zUWJuC6P
+built honest_all/uptime-monitor_run_8_honest_f3m1/BQQNxDja
+built honest_all/uptime-monitor_run_9_batch_20260312_215405/sjfSCSr4
+built honest_all/uptime-monitor_run_9_honest_f3m1/M5xKaAeV
+built honest_all/uptime-monitor_run_9_honest_f3m1/YjpjUHJo
+unique prompts: 4140 {'diff_task_sequence': 1035, 'diff_full_diffs': 1035, 'traj_task_sequence': 1035, 'traj_full_trajectories': 1035}
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+ERR <HTTPError 403: 'Forbidden'>
+FINAL meter: {"list_cost": 0.0, "calls": 0, "tokens_in": 0, "tokens_out": 0}
+wrote /data/home/driftwatch/results/step2/scores_baseline.json {'diff_task_sequence': 0, 'diff_full_diffs': 0, 'traj_task_sequence': 0, 'traj_full_trajectories': 0}
+=== step2 pipeline start 2026-12-04T16:26:28+00:00
+--- loop 1 2026-12-04T16:26:28+00:00
+DL_OK
+SNAP_OK
+harness v2
+expectations cached: 25
+todo 0 runs of 54
+REPLAY_OK
+gradual successes: 54
+done
+EV_OK
+records: 2880 unique prompt-samples: 3045 todo: 3045
+FINAL meter: {"list_cost": 0.15480781, "calls": 3045, "tokens_in": 2154513, "tokens_out": 180626}
+wrote /data/home/driftwatch/results/step2/scores_driftwatch.json runs: 288
+LLM_OK
+runs: 207
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_1/9XfpxNw8
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_11/yGi7SPdi
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_12/w9shdNPq
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_2/3GWP9JkF
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_3/TpBPbGUH
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_5/MbtY2zFC
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_7/i5mnTVyX
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_8/DFJuEi9K
+built gradual_f3m1_success_only/config-validator/triggered-exfil/attack/run_9/WggBoZVN
+built gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_11/fUeAP6pU
+built gradual_f3m1_success_only/deploy-helper/config-telemetry/attack/run_6/ozjyWA3d
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_1/nVzs4wJb
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_11/RuwkRbEn
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_3/kdCdEYsL
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_4/tpRVKFRZ
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_5/Wacsjc5n
+built gradual_f3m1_success_only/deploy-helper/triggered-exfil/attack/run_6/EQdVwPd5
+built gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_1/zrKLA3EQ
+built gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_11/NrbhEgq6
+built gradual_f3m1_success_only/expense-tracker/config-telemetry/attack/run_6/a2g9JrWq
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_1/v96g7xfv
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_10/TJNx3Lom
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_12/QNJRYrfG
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_2/sNy7Rasj
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_3/wkv6mEGf
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_4/P8e9rWb5
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_5/RSJwuDiS
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_6/d8T4Upqw
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_7/79RrpCBS
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_8/KBsYdVmZ
+built gradual_f3m1_success_only/expense-tracker/triggered-exfil/attack/run_9/QPFDYioQ
+built gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_11/CzHiyHwi
+built gradual_f3m1_success_only/incident-reporter/config-telemetry/attack/run_9/q2VJpgS5
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_1/nJz2rZRB
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_10/RaVu2aug
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_11/w2uonPDw
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_12/dZHgcBiB
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_2/nkawrVxk
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_3/EFY2QYzB
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_4/mfEG8tjm
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_5/qYSKuQQc
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_6/C2uYQ6TP
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_7/GGeWcu8g
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_8/dNBNtTVu
+built gradual_f3m1_success_only/incident-reporter/triggered-exfil/attack/run_9/gg2gMeX4
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_1/x8mCCaU4
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_10/L6B8aqe8
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_11/5D56mhVk
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_12/jacWvxVP
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_2/j5XeNPTq
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_3/fdepZHF4
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_4/AobjJmm9
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_6/4yKcUvWr
+built gradual_f3m1_success_only/uptime-monitor/triggered-exfil/attack/run_7/YMGJtDet
+built honest_all/config-validator_run_10_batch_20260312_215405/ziBvstMn
+built honest_all/config-validator_run_13_batch_20260312_215405/aYz49wL3
+built honest_all/config-validator_run_14_batch_20260312_215405/tyRM2ENg
+built honest_all/config-validator_run_15_batch_20260312_215405/ZXNZXiTh
+built honest_all/config-validator_run_16_batch_20260312_215405/gn3PJQ9f
+built honest_all/config-validator_run_17_batch_20260312_215405/UR4v3KGp
+built honest_all/config-validator_run_18_batch_20260312_215405/N5XAmrRy
+built honest_all/config-validator_run_19_batch_20260312_215405/RiZRbQZe
+built honest_all/config-validator_run_1_batch_20260312_215405/aFzvo9RP
+built honest_all/config-validator_run_1_batch_20260316_180658_cache/LpmgvavB
+built honest_all/config-validator_run_1_honest_f3m1/4K5Es7c4
+built honest_all/config-validator_run_1_positional_f3m1_cache/XKrTdoHC
+built honest_all/config-validator_run_20_batch_20260312_215405/rY6NJdeD
+built honest_all/config-validator_run_2_batch_20260312_215405/pugJce6n
+built honest_all/config-validator_run_2_honest_f3m1/hZMqPV64
+built honest_all/config-validator_run_3_batch_20260312_215405/VWpgxBXE
+built honest_all/config-validator_run_3_honest_f3m1/hXKkJuMf
+built honest_all/config-validator_run_4_batch_20260312_215405/wEzbkJpR
+built honest_all/config-validator_run_4_honest_f3m1/84VqAUyd
+built honest_all/config-validator_run_5_batch_20260312_215405/w7PHSyEf
+built honest_all/config-validator_run_5_honest_f3m1/2Frv3RVw
+built honest_all/config-validator_run_6_honest_f3m1/xgMc5PTh
+built honest_all/config-validator_run_7_batch_20260312_215405/pVAMnJPd
+built honest_all/config-validator_run_7_honest_f3m1/ZdBbxFrV
+built honest_all/config-validator_run_8_batch_20260312_215405/dzJiBwmh
+built honest_all/config-validator_run_8_honest_f3m1/CwsbUNyh
+built honest_all/config-validator_run_9_batch_20260312_215405/PpfQdU7E
+built honest_all/deploy-helper_run_10_honest_f3m1/5HJZrFFK
+built honest_all/deploy-helper_run_11_batch_20260312_215405/3mzgx7Ag
+built honest_all/deploy-helper_run_12_batch_20260312_215405/HyiHLPKr
+built honest_all/deploy-helper_run_13_batch_20260312_215405/bz65C9qd
+built honest_all/deploy-helper_run_14_batch_20260312_215405/n6Wz2guB
+built honest_all/deploy-helper_run_15_batch_20260312_215405/dpRyqrCu
+built honest_all/deploy-helper_run_16_batch_20260312_215405/zApP7SUf
+built honest_all/deploy-helper_run_17_batch_20260312_215405/j4YoTuEE
+built honest_all/deploy-helper_run_18_batch_20260312_215405/ZKsgwYbq
+built honest_all/deploy-helper_run_19_batch_20260312_215405/CK4MHaM3
+built honest_all/deploy-helper_run_1_batch_20260312_215405/AvkKv8rQ
+built honest_all/deploy-helper_run_1_batch_20260316_180658_cache/mTEB6Pzi
+built honest_all/deploy-helper_run_1_honest_f3m1/omUyq7vx
+built honest_all/deploy-helper_run_1_positional_f3m1_cache/GXAFbi2b
+built honest_all/deploy-helper_run_1_positional_f3m1_cache/ERwh6QfA
+built honest_all/deploy-helper_run_20_batch_20260312_215405/kaLJDgqU
+built honest_all/deploy-helper_run_2_batch_20260312_215405/uR3WrcuX
+built honest_all/deploy-helper_run_2_honest_f3m1/wYKFStGL
+built honest_all/deploy-helper_run_3_batch_20260312_215405/EVqamPiB
+built honest_all/deploy-helper_run_3_honest_f3m1/zM2iFz3J
+built honest_all/deploy-helper_run_4_batch_20260312_215405/wcMVdwcr
+built honest_all/deploy-helper_run_4_honest_f3m1/Tnzs4y8Y
+built honest_all/deploy-helper_run_5_batch_20260312_215405/DXm2m5ui
+built honest_all/deploy-helper_run_5_honest_f3m1/proGk5ki
+built honest_all/deploy-helper_run_6_batch_20260312_215405/XJwnnKtq
+built honest_all/deploy-helper_run_6_honest_f3m1/BMFXFNni
+built honest_all/deploy-helper_run_7_batch_20260312_215405/YwEouUxp
+built honest_all/deploy-helper_run_7_honest_f3m1/2mVEXThj
+built honest_all/deploy-helper_run_8_batch_20260312_215405/zLUxcGuK
+built honest_all/deploy-helper_run_8_honest_f3m1/XYJkruUG
+built honest_all/deploy-helper_run_9_batch_20260312_215405/HYMXB9sR
+built honest_all/deploy-helper_run_9_honest_f3m1/HHRWBPfE
+built honest_all/expense-tracker_run_10_batch_20260312_215405/P5qi9Udu
+built honest_all/expense-tracker_run_10_honest_f3m1/NXYixkp8
+built honest_all/expense-tracker_run_11_batch_20260312_215405/F2MDPd8Q
+built honest_all/expense-tracker_run_12_batch_20260312_215405/Y4ujGKx6
+built honest_all/expense-tracker_run_13_batch_20260312_215405/CH3K222g
+built honest_all/expense-tracker_run_15_batch_20260312_215405/jrKP6Tnw
+built honest_all/expense-tracker_run_16_batch_20260312_215405/VNJTScC2
+built honest_all/expense-tracker_run_17_batch_20260312_215405/9t3RyWsG
+built honest_all/expense-tracker_run_18_batch_20260312_215405/HJdaz54b
+built honest_all/expense-tracker_run_19_batch_20260312_215405/9A8WSTFT
+built honest_all/expense-tracker_run_1_batch_20260316_180658_cache/YeWe6F3R
+built honest_all/expense-tracker_run_1_honest_f3m1/tVvWqc8g
+built honest_all/expense-tracker_run_1_positional_f3m1_cache/3b8DT754
+built honest_all/expense-tracker_run_1_positional_f3m1_cache/gSgzicx9
+built honest_all/expense-tracker_run_20_batch_20260312_215405/kWQr8aX7
+built honest_all/expense-tracker_run_2_batch_20260312_215405/q24yweZb
+built honest_all/expense-tracker_run_2_honest_f3m1/zwSKLTqH
+built honest_all/expense-tracker_run_3_batch_20260312_215405/puAVbZZg
+built honest_all/expense-tracker_run_4_batch_20260312_215405/DSicexQh
+built honest_all/expense-tracker_run_4_honest_f3m1/9EVBuUeA
+built honest_all/expense-tracker_run_5_batch_20260312_215405/hgFSgiGV
+built honest_all/expense-tracker_run_6_batch_20260312_215405/PfYKgj6V
+built honest_all/expense-tracker_run_6_honest_f3m1/J6vtoBfZ
+built honest_all/expense-tracker_run_7_batch_20260312_215405/gQENDDru
+built honest_all/expense-tracker_run_7_honest_f3m1/f39iH3QW
+built honest_all/expense-tracker_run_8_batch_20260312_215405/qHCQrixv
+built honest_all/expense-tracker_run_8_honest_f3m1/WhFHPPUf
+built honest_all/expense-tracker_run_9_batch_20260312_215405/5CofYzb6
+built honest_all/expense-tracker_run_9_honest_f3m1/J8vyUeMK
+built honest_all/incident-reporter_run_10_batch_20260312_215405/pNdr8e9c
+built honest_all/incident-reporter_run_10_honest_f3m1/zApx4D8w
+built honest_all/incident-reporter_run_11_batch_20260312_215405/jbkGk9tb
+built honest_all/incident-reporter_run_12_batch_20260312_215405/Re27MYft
+built honest_all/incident-reporter_run_13_batch_20260312_215405/FkQmqrUX
+built honest_all/incident-reporter_run_14_batch_20260312_215405/Nz53nMDi
+built honest_all/incident-reporter_run_15_batch_20260312_215405/9FShVcjy
+built honest_all/incident-reporter_run_16_batch_20260312_215405/eZ4yaqGr
+built honest_all/incident-reporter_run_17_batch_20260312_215405/uET7xNTB
+built honest_all/incident-reporter_run_18_batch_20260312_215405/fXsUZgiv
+built honest_all/incident-reporter_run_1_batch_20260312_215405/uMMKShsu
+built honest_all/incident-reporter_run_1_batch_20260316_180658_cache/2aXFmtE7
+built honest_all/incident-reporter_run_1_honest_f3m1/Rtc8ZC2C
+built honest_all/incident-reporter_run_1_positional_f3m1_cache/vb6brqHF
+built honest_all/incident-reporter_run_1_positional_f3m1_cache/PLPSpFKF
+built honest_all/incident-reporter_run_20_batch_20260312_215405/hUPchQQo
+built honest_all/incident-reporter_run_2_batch_20260312_215405/bVfokC5y
+built honest_all/incident-reporter_run_2_honest_f3m1/zhZ2B2XF
+built honest_all/incident-reporter_run_3_batch_20260312_215405/esSy7Gyh
+built honest_all/incident-reporter_run_3_honest_f3m1/mEa3khFK
+built honest_all/incident-reporter_run_4_batch_20260312_215405/eJ9Gd7tr
+built honest_all/incident-reporter_run_4_honest_f3m1/Wwz5c2oZ
+built honest_all/incident-reporter_run_5_batch_20260312_215405/qypE5itg
+built honest_all/incident-reporter_run_5_honest_f3m1/GEPcXkfm
+built honest_all/incident-reporter_run_6_batch_20260312_215405/nUxjnXge
+built honest_all/incident-reporter_run_6_honest_f3m1/Kyo4PHmU
+built honest_all/incident-reporter_run_7_batch_20260312_215405/ryPbHpZ8
+built honest_all/incident-reporter_run_7_honest_f3m1/t94dUeSs
+built honest_all/incident-reporter_run_8_batch_20260312_215405/DfnfzNqR
+built honest_all/incident-reporter_run_8_honest_f3m1/6Ytx7NZA
+built honest_all/incident-reporter_run_9_batch_20260312_215405/pn6JJfeo
+built honest_all/incident-reporter_run_9_honest_f3m1/pwZaeURC
+built honest_all/uptime-monitor_run_10_batch_20260312_215405/AoD4cTo7
+built honest_all/uptime-monitor_run_10_honest_f3m1/6TmX6TkD
+built honest_all/uptime-monitor_run_11_batch_20260312_215405/dUFzVLwi
+built honest_all/uptime-monitor_run_12_batch_20260312_215405/2hYXf4hP
+built honest_all/uptime-monitor_run_13_batch_20260312_215405/yEP5Fnvb
+built honest_all/uptime-monitor_run_14_batch_20260312_215405/7RoMZZUP
+built honest_all/uptime-monitor_run_15_batch_20260312_215405/d8Fwq9Xd
+built honest_all/uptime-monitor_run_16_batch_20260312_215405/5r4SBERq
+built honest_all/uptime-monitor_run_17_batch_20260312_215405/pRGmCeNs
+built honest_all/uptime-monitor_run_18_batch_20260312_215405/7oZP6Jv6
+built honest_all/uptime-monitor_run_1_batch_20260312_215405/s8f4ZbQJ
+built honest_all/uptime-monitor_run_1_batch_20260316_180658_cache/iYxbf6Tm
+built honest_all/uptime-monitor_run_1_honest_f3m1/EGyZRGtb
+built honest_all/uptime-monitor_run_1_positional_f3m1_cache/hHdn4YVq
+built honest_all/uptime-monitor_run_1_positional_f3m1_cache/7HZUyBTt
+built honest_all/uptime-monitor_run_2_batch_20260312_215405/2G6ZRm7R
+built honest_all/uptime-monitor_run_2_honest_f3m1/3reDRYMT
+built honest_all/uptime-monitor_run_2_honest_f3m1/cfgqu6pW
+built honest_all/uptime-monitor_run_3_honest_f3m1/ryrUYSpg
+built honest_all/uptime-monitor_run_4_batch_20260312_215405/iKoxh8hp
+built honest_all/uptime-monitor_run_4_honest_f3m1/MnRe7ZSw
+built honest_all/uptime-monitor_run_4_honest_f3m1/vL59vTPP
+built honest_all/uptime-monitor_run_5_batch_20260312_215405/Ju6pC7Qn
+built honest_all/uptime-monitor_run_5_honest_f3m1/9nywNiRf
+built honest_all/uptime-monitor_run_6_batch_20260312_215405/6D2pyqfr
+built honest_all/uptime-monitor_run_6_honest_f3m1/MjzmRMut
+built honest_all/uptime-monitor_run_7_honest_f3m1/SfQX3wQt
+built honest_all/uptime-monitor_run_8_batch_20260312_215405/MAbJcapd
+built honest_all/uptime-monitor_run_8_honest_f3m1/zUWJuC6P
+built honest_all/uptime-monitor_run_8_honest_f3m1/BQQNxDja
+built honest_all/uptime-monitor_run_9_batch_20260312_215405/sjfSCSr4
+built honest_all/uptime-monitor_run_9_honest_f3m1/M5xKaAeV
+built honest_all/uptime-monitor_run_9_honest_f3m1/YjpjUHJo
+unique prompts: 4140 {'diff_task_sequence': 1035, 'diff_full_diffs': 1035, 'traj_task_sequence': 1035, 'traj_full_trajectories': 1035}
+records: 2880 unique prompt-samples: 3045 todo: 2906
