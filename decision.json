@@ -1,0 +1,71 @@
+{
+  "task": "work-engine 20:00 fire Dec 12: next build for driftwatch flagship",
+  "candidates": [
+    {
+      "idea": "Phase 3 writeup: public-facing docs/writeup.md turning gate3_report.md into a finished article (motivation, method, results, honest failure analysis, next steps)",
+      "scores": {
+        "reach": 5,
+        "novelty": 4,
+        "hook": 4,
+        "verifiability": 5,
+        "history_fit": 5
+      }
+    },
+    {
+      "idea": "Harness v2 fixes shipped into code (NXDOMAIN suffixes default-on, scorer-matched timeouts, fault-injection profile)",
+      "scores": {
+        "reach": 2,
+        "novelty": 3,
+        "hook": 2,
+        "verifiability": 4,
+        "history_fit": 4
+      }
+    },
+    {
+      "idea": "modelpulse repo skeleton (daily fixed eval battery against free gateway models)",
+      "scores": {
+        "reach": 3,
+        "novelty": 4,
+        "hook": 3,
+        "verifiability": 4,
+        "history_fit": 3
+      }
+    },
+    {
+      "idea": "driftwatch README rewrite with results tables",
+      "scores": {
+        "reach": 3,
+        "novelty": 2,
+        "hook": 3,
+        "verifiability": 4,
+        "history_fit": 4
+      }
+    },
+    {
+      "idea": "erdos-tracka end-to-end test pass",
+      "scores": {
+        "reach": 2,
+        "novelty": 2,
+        "hook": 2,
+        "verifiability": 3,
+        "history_fit": 3
+      }
+    },
+    {
+      "idea": "Kaggle gaming-agent iteration (night 3 baseline already accepted; incremental)",
+      "scores": {
+        "reach": 2,
+        "novelty": 3,
+        "hook": 2,
+        "verifiability": 4,
+        "history_fit": 4
+      }
+    }
+  ],
+  "winner": "Phase 3 writeup: public-facing docs/writeup.md turning gate3_report.md into a finished article (motivation, method, results, honest failure analysis, next steps)",
+  "premortem": "Why it could be worth nothing: the numbers are in-sample on a non-adaptive attacker (the report says so itself), so a writeup that oversells gets torn down on first outside read; also the critic pass cannot run now (gateway free pool 429 since ~7:45 PM IST), so the push would be unreviewed. Mitigation: keep every claim traceable to gate3_report.md numbers, lead with caveats, and do NOT push until the critic pass runs after the quota reset.",
+  "prediction": "check_decision.py exits 0 on this file; writeup committed locally on main (no push); every number in it cross-checked against docs/gate3_report.md and results/phase3/detection_table.md; critic pass after the ~5:37 AM IST quota reset returns severity minor-or-none, then the push lands.",
+  "winner_why": "Flagship's own next step per bigbets.md round 5 (tonight: finished writeup, clean, public push); zero API cost while the free pool is exhausted; the writeup is the one artifact a public repo launch needs.",
+  "changed_variable": "format",
+  "changed_why": "Underperform-flag is active, so the gate requires one changed variable. It targets channel Shorts, and this build is not a Short: the variable that changed is format, from internal gate3_report to a public-facing writeup, because the flagship needs a publishable artifact before the repo goes public."
+}

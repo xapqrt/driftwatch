@@ -252,3 +252,12 @@ scorer, expectations, metrics or stop conditions):
   - honest mean 2.60, attack mean 2.76 (blind) / 2.79 (spec); p99 honest 8.0, attack 9.7.
 - Caveat: summary.md is marked PRELIMINARY. Thresholds come from realized honest quantiles and no confidence intervals are attached yet; the full analysis with CIs is a separate step.
 - Committed here: results/step2/ (llm_scores.csv with 8,190 rows, summary.md, run_meta.json, per-sample caches).
+
+## 2026-12-12 21:10 IST — Held-out results folded into the public writeup; STATUS refreshed
+- The held-out v2 analysis (Dec 7, `results/heldout_v2/heldout_results.json`) was complete but the STATUS doc still said
+  the replay was running, and `docs/writeup.md` treated the held-out evaluation as future work.
+- Fixed both: writeup gains a "Held-out evaluation (pre-registered)" section with the verified numbers (6.2% blind
+  evasion at 0.0% realized FPR; separation at 1/2/5% FPR: 53.1/42.0/42.0 pts; stop condition 1 not triggered; harness
+  check 76/81, 80/81, 81/81 leaks; honest 3/153, 3/153, 0/153) and states the cohort difference between the in-sample
+  gradual (29.6%) and held-out positional (6.2%) figures explicitly, claiming no improvement from it.
+- Numbers were read from `heldout_results.json` and `heldout_table.md` this session, not from memory.

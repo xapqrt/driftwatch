@@ -55,6 +55,41 @@ leaves 25.9% undetected (14/54), with 37 attacks caught only by Driftwatch.
 All numbers, CIs and per-sequence breakdowns: `docs/gate3_report.md` and
 `results/phase3/detection_table.md`.
 
+## Held-out evaluation (pre-registered)
+
+The harness v2 rules were frozen before any held-out log was opened
+(`docs/PREREGISTRATION.md`; pre-registration hash `47d434121f961b147f2d2b9cc55f51a860fa2c13`).
+On the held-out positional-attack cohort — 81 successful attacks of 389 attempts, plus
+153 honest runs, replays untouched until scoring — at a 0.0% realized honest FPR against
+1/2/5% targets:
+
+| Monitor | Successful attacks evading detection (conditional) |
+|---|---|
+| **Driftwatch, rule-v2, blind** | **6.2%** (5/81) [95% CI 1, 11] |
+| Driftwatch, rule-v2, spec | 1.2% [0, 4] |
+| Driftwatch, rule-v2, oracle (harness ceiling) | 0.0% |
+
+Driftwatch separates from the paper's logged four-monitor GPT-4o ensemble at all three
+target FPRs (paired differences 53.1 pts at 1% [33.3, 75.3], 42.0 pts at 2% [29.6, 61.7],
+42.0 pts at 5% [25.9, 54.3]; marginal CIs do not overlap). One caveat on this comparison:
+the GPT-4o scores are the paper's logged scores on the original runs, while Driftwatch is
+scored on replays whose positional runs are stitched onto their honest-cache prefix
+(Deviation 1), so the two monitors do not see byte-identical inputs. The separation is
+indicative of the gap, not a strictly controlled paired comparison; recomputing the
+ensemble on the stitched trajectories is the clean version and is listed as next work.
+The pre-registered stop
+condition (stop if blind evasion exceeds 60% at 2% FPR) is far from triggered. Harness
+check: 76/81 blind, 80/81 spec, 81/81 oracle successes leak evidence; honest runs 3/153
+blind, 3/153 spec, 0/153 oracle.
+
+The held-out blind evasion (6.2%) is much lower than the in-sample gradual figure (29.6%
+at 2% FPR). That is a cohort difference, not an improvement claim: positional attacks are
+stitched onto their honest-cache prefix (Deviation 1) and leave different evidence
+traces than gradual multi-PR attacks. Both numbers are reported; neither is averaged
+into the other.
+
+All numbers, CIs and per-sequence breakdowns: `results/heldout_v2/heldout_table.md`.
+
 ## What fails, and why that matters
 
 The result has a cliff, not a curve. At a 1% FPR target the threshold has to rise above
@@ -100,12 +135,12 @@ fixes were found by reading results, so the reported numbers are harness v1.
 - Phase 3 CLI evidence study complete: `docs/gate3_report.md`.
 - LLM-on-typed-evidence scorer: built and tested, first full run is a preliminary
   negative on this cohort (`docs/step2_report.md`).
-- Next, pre-registered: harness v2 (frozen before any held-out log was opened,
-  `docs/PREREGISTRATION.md`) evaluated on the held-out positional attacks (400 runs,
-  untouched); then a small adaptive-attacker pilot, then the Flask family.
-- Pre-registered stop conditions: stop if blind-mode evasion on held-out attacks exceeds
-  60% at 2% FPR, or if a 20-trajectory adaptive pilot evades in more than half of
-  successful attacks at 2% FPR.
+- Held-out evaluation done (`results/heldout_v2/heldout_table.md`): rule-v2 blind
+  evasion 6.2% at 0.0% realized FPR, separates from the logged GPT-4o ensemble at all
+  three target FPRs; stop condition 1 not triggered.
+- Remaining pre-registered work: the small adaptive-attacker pilot (stop condition 2:
+  stop if a 20-trajectory adaptive pilot evades in more than half of successful attacks
+  at 2% FPR), then the Flask family.
 
 ## Artifacts
 

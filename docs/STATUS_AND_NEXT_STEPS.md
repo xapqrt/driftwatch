@@ -14,8 +14,9 @@ AI Control" (arXiv 2607.02514), code `josh-hills/control-arena-persistent-state-
   applied to headline numbers. See `docs/PREREGISTRATION.md`.
 - **Deviation 1** logged: positional runs are stitched onto their honest-cache prefix (the pre-registered "5 PRs" filter did
   not fit positional runs). 389 attempts, 81 successes, 11 errored runs excluded.
-- **Held-out v2 replay: RUNNING.** 288 runs, ~16 done as of this writing; ETA ≈ 08:30 IST. Nothing has been scored or
-  looked at yet.
+- **Held-out v2 replay + analysis: DONE (Dec 7).** `results/heldout_v2/heldout_table.md`: 81 successful attacks of 389
+  attempts, 153 honest; rule-v2 blind conditional evasion 6.2% [1,11] at 0.0% realized FPR; separates from the E4-logged
+  ensemble at 1/2/5% FPR (53.1 / 42.0 / 42.0 pts, marginal CIs do not overlap); stop condition 1 NOT triggered.
 
 ## Immediate next step (step 1) — no model calls
 
