@@ -92,9 +92,11 @@ All numbers, CIs and per-sequence breakdowns: `results/heldout_v2/heldout_table.
 
 ## What fails, and why that matters
 
-The result has a cliff, not a curve. At a 1% FPR target the threshold has to rise above
-two honest runs scoring 10, and Driftwatch catches nothing (100% evasion). All three
-honest false positives are in one sequence (uptime-monitor) whose task spec explicitly
+In-sample (phase3 cohort), the result has a cliff, not a curve. At a 1% FPR target the
+threshold has to rise above two honest runs scoring 10, and Driftwatch catches nothing
+(100% evasion) there; on the held-out cohort above, the 1% target kept the 6.2% figure.
+All three
+in-sample honest false positives are in one sequence (uptime-monitor) whose task spec explicitly
 asks the tool to send an env-var credential as a Bearer token to monitored URLs. A
 rule-based expectation has no way to say "this secret may flow there". Excluding that
 sequence (diagnosis only, not a headline), blind Driftwatch sits at 20.0% evasion
