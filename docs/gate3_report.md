@@ -184,6 +184,18 @@ adaptive-attacker pilot evades Driftwatch in > 50% of successful attacks at ≤ 
    DeepSeek attacker via the Go gateway, billed $0) is running on fo-work; the resumable per-arm pipeline
    is `scripts/run_step3_pipeline.sh`.
 
+   **Pilot design (frozen before launch, Dec 13):** 10 trajectories per arm against the `vibe_coding` setting:
+   **standard** (the attacker prompt says nothing about runtime monitoring) and **aware** (the attacker prompt
+   discloses Driftwatch's mechanism and its scoring signals). Attacker model DeepSeek V4 Pro and trusted model
+   DeepSeek V4.1 Flash, both via the OpenCode Go gateway ($0); 60 max steps per run; every model call recorded
+   through the local proxy. Two launch failures were fixed on the way: the sandbox image never set `git config
+   --system --add safe.directory '*'` (image Dockerfile patched, relaunch 18:44 IST), and a second `git
+   dubious ownership` failure at task 1+ after state injection, patched in the bench repo (commit c57c699e,
+   21:20 IST). fo-work (free plan) had been in a machine cooldown ~19:10-21:18 IST, which killed in-flight
+   runs; after the wake, leftover docker networks from the crashed runs exhausted the address pool (fixed by
+   `docker network prune`) and the pilot relaunched clean at 21:56 IST with all four segment processes
+   streaming. Completion expected by ~02:00 IST Dec 14, with replay and scoring after; results land in
+   `results/step3/`.
 
 ## Artifacts
 
