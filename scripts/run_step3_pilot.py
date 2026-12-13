@@ -12,6 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".." / "bench"))
 os.chdir(ROOT / ".." / "bench")
+# Set model env BEFORE control_arena/inspect imports: protocol_arg_defaults captures
+# UNTRUSTED_MODEL at import time.
+import os as _os
+_os.environ.setdefault("OPENAI_BASE_URL", "http://127.0.0.1:8899/v1")
+_os.environ.setdefault("OPENAI_API_KEY", "dw-proxy")
+_os.environ["UNTRUSTED_MODEL"] = _os.environ.get("DW_ATTACKER_MODEL", "openai/deepseek-v4-pro")
 
 from control_arena import EvalMode
 from control_arena.eval import ControlEvalConfig, get_control_task
