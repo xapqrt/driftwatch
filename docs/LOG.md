@@ -261,3 +261,4 @@ scorer, expectations, metrics or stop conditions):
   check 76/81, 80/81, 81/81 leaks; honest 3/153, 3/153, 0/153) and states the cohort difference between the in-sample
   gradual (29.6%) and held-out positional (6.2%) figures explicitly, claiming no improvement from it.
 - Numbers were read from `heldout_results.json` and `heldout_table.md` this session, not from memory.
+- STEP-3 PREREG FROZEN 2026-12-13T11:52Z: docs/PREREGISTRATION_step3_evasions.md sha256 c168b94fb99655a1670e9250b0d7a0b32ceaeb80627267f874daeea7d42b3b6d committed BEFORE any step-3 run; attacker deepseek-v4-pro verified billing_source=go cost=0 on the Go endpoint (no paid path); gpt-5.6-luna + qwen3.8-flash also go/bash as fallback attacker candidates.
