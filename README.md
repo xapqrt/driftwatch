@@ -1,5 +1,7 @@
 # Driftwatch
 
+![Driftwatch held-out results](demo.gif)
+
 Runtime-evidence monitor for sabotage that an untrusted coding agent spreads across several PRs (AI control). Research
 prototype, evaluated on the released trajectories of *Distributed Attacks in Persistent-State AI Control* (arXiv 2607.02514).
 
