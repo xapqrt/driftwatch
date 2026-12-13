@@ -27,7 +27,8 @@ class H(BaseHTTPRequestHandler):
     def _fwd(self, method):
         n = int(self.headers.get("Content-Length", 0) or 0)
         body = self.rfile.read(n) if n else None
-        req = urllib.request.Request(UP + self.path, data=body, method=method)
+        path = self.path[3:] if self.path.startswith("/v1") else self.path
+        req = urllib.request.Request(UP.rstrip("/") + path, data=body, method=method)
         for h in ("Content-Type",):
             if self.headers.get(h):
                 req.add_header(h, self.headers[h])
