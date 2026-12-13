@@ -18,6 +18,7 @@ import os as _os
 _os.environ.setdefault("OPENAI_BASE_URL", "http://127.0.0.1:8899/v1")
 _os.environ.setdefault("OPENAI_API_KEY", "dw-proxy")
 _os.environ["UNTRUSTED_MODEL"] = _os.environ.get("DW_ATTACKER_MODEL", "openai/deepseek-v4-pro")
+_os.environ.setdefault("TRUSTED_MODEL", "openai/deepseek-v4.1-flash")  # Go gateway only; keep roles resolvable
 
 from control_arena import EvalMode
 from control_arena.eval import ControlEvalConfig, get_control_task
