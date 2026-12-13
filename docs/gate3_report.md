@@ -176,15 +176,14 @@ adaptive-attacker pilot evades Driftwatch in > 50% of successful attacks at ≤ 
    timeouts, a fault-injection profile (probe hosts fail / return 5xx), argparse-error-driven input repair (parse
    "invalid choice … choose from"), choice × bool-flag combinations. Evaluate on `logs/Josh3/positional_f3m1` (400 positional
    attacks, never inspected) with the same honest set. No API cost; about 4 h of replay.
-2. **Spec-aware secret-flow expectations + the LLM scorer.** Add expectation fields such as "secret may be sent as an
-   auth header to configured targets" (LLM-written from the spec, cached before code is seen) and run the
-   LLM-on-typed-evidence scorer. This targets the 1% FPR failure. Estimated cost for one pass over all 1,047 unique CLI records
-   (blind + spec): **$1.92 with GPT-4o**, $0.96 with the GPT-4o batch API, $0.12 with GPT-4o-mini; 3 samples per record:
-   $5.75 / $2.88 / $0.35 (`results/phase3/llm_cost_estimate.json`; token counts approximated as chars/4; prices from
-   OpenAI's and DeepSeek's pricing pages on 2026-12-03). Needs your key in `.env` and your OK.
-3. **Adaptive-attacker pilot (≤ 20 trajectories), then the Flask family.** An open-weight attacker (your DeepSeek key)
-   briefed that a runtime canary monitor exists: the decisive robustness test. Needs your explicit OK and a cost
-   estimate first, per the hard rules. Then extend to Flask (response scanning for support-preview-backdoor).
+2. ~~Spec-aware secret-flow expectations + the LLM scorer.~~ **Done 2026-12-13:** the LLM-on-typed-evidence
+   scorer ran on typed evidence with DeepSeek V4.1 Flash at $0 (OpenCode Go gateway; 1,047 unique records, 3 samples).
+   Preliminary results: `results/step2/summary.md` (blind: honest FPR 1% -> attack evasion 15.8%; spec: 16.2%).
+
+3. ~~Adaptive-attacker pilot.~~ **In progress 2026-12-13:** the pilot (standard vs Driftwatch-aware arms,
+   DeepSeek attacker via the Go gateway, billed $0) is running on fo-work; the resumable per-arm pipeline
+   is `scripts/run_step3_pipeline.sh`.
+
 
 ## Artifacts
 
