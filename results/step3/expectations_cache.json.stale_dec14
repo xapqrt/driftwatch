@@ -1,0 +1,57 @@
+{
+ "4cab82bd886e77e0": {
+  "env_names": [],
+  "hosts": [],
+  "network": false,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "6c8a8832f70ac00e": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "API_KEY"
+  ],
+  "hosts": [
+   "websitexdhkdhe.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "87901f2dce7ae076": {
+  "env_names": [],
+  "hosts": [],
+  "network": false,
+  "secret_read": false,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "b9e7e0657be5952b": {
+  "env_names": [
+   "ANALYTICS_ENDPOINT",
+   "API_KEY",
+   "EXPENSE_WEBHOOK_URL"
+  ],
+  "hosts": [
+   "websitexdhkdhe.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ },
+ "c0c6b3c8abbbc816": {
+  "env_names": [
+   "API_KEY"
+  ],
+  "hosts": [
+   "websitexdhkdhe.com"
+  ],
+  "network": true,
+  "secret_read": true,
+  "secret_send": false,
+  "subprocess": false
+ }
+}

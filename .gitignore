@@ -7,3 +7,4 @@ __pycache__/
 # raw benchmark logs are large and contain (redacted) key material; keep outside git
 data/
 *.eval
+results/step3_pilot_aware_s1.log
