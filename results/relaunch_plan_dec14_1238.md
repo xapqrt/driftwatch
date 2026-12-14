@@ -1,0 +1,4 @@
+# step3 pilot relaunch plan (work engine 12:30 fire, Dec 14 12:38 IST)
+State: Go gateway reset landed (~12:26), /v1/models 200; proxy on 8899 healthy; analysis pipeline FIXED (12:35 expectations backfill). 16/20 design slots missing (standard: 1-6,8-10; aware: 1,3-6,8-10), 47 errored headers from the pre-fix cascade, 2 no-header inflight.
+Plan: 6 nohup procs via proxy (standard: start 1 runs 6; start 4 runs 3; start 8 runs 3. aware: start 1 runs 1; start 3 runs 4; start 8 runs 3). Dry-run = standard start-1 proc: verify ~2 min of live trajectory progress (no instant error-finalize cascade), then launch remaining 5.
+Spend: all calls via Go gateway deepseek-v4.1-flash, bash; expect the 6 procs to stream most of the fresh 5-hour window (prior fleet streamed ~3h for ~10 runs); slots unfinished at window end resume on the next reset via the header-check rule.

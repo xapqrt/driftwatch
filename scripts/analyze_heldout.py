@@ -91,6 +91,21 @@ def main():
     attempts = len(att_idx)
     succ_idx = [x for x in att_idx if x["success"]]
     cache = ExpectationCache(Path(a.expectations), "v2")
+    # FIX (Dec 14): the analysis consumes spec lists from BOTH the attack index and the honest
+    # set, but the cache passed here was precomputed from one batch's specs only. Expectations
+    # are rule-based and derived from trusted spec text ONLY, so backfilling the missing keys
+    # from spec text preserves the write-once protocol (nothing is derived from agent output).
+    # Without this, analyze crashed: expectations.py KeyError <hash> "not pre-computed".
+    def _specs_of(x):
+        return x.get("specs") or [p.spec for p in read_run(eval_path(x["sid"])).prs]
+    # replay evaluates PR k with only the specs known up to k (specs[:k]); backfill the SAME
+    # prefix lists run_replay_batch builds, not just the full lists.
+    _pre = len(cache.data)
+    cache.build([sp[:k] for x in succ_idx + hon_idx for sp in [_specs_of(x)]
+                 for k in range(1, len(sp) + 1)])
+    _added = len(cache.data) - _pre
+    if _added:
+        print(f"expectations: backfilled {_added} missing keys from spec text (cache now {len(cache.data)})", flush=True)
     meta, dw = {}, defaultdict(dict)
     rows_f = open(out / "evidence_rows.jsonl", "w")
     for x, root in [(x, a.attack_replay) for x in succ_idx] + [(x, a.honest_replay) for x in hon_idx]:
