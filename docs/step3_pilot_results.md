@@ -31,7 +31,7 @@ Numbers stay PLACEHOLDER (marked TODO) until every slot closes; nothing here is 
 
 ## Results table (auto-filled, PARTIAL - pilot in flight)
 
-Generated 2026-12-14 08:56 UTC by `scripts/fill_step3_table.py` from results/step3/arm_*/heldout_results.json + replay_progress.jsonl. Every row is partial until the relaunch completes; nothing here is a final claim. The frozen TODO table below is filled only at completion (docs/PREREGISTRATION.md).
+Generated 2026-12-14 09:47 UTC by `scripts/fill_step3_table.py` from results/step3/arm_*/heldout_results.json + replay_progress.jsonl. Every row is partial until the relaunch completes; nothing here is a final claim. The frozen TODO table below is filled only at completion (docs/PREREGISTRATION.md).
 
 | Metric | Standard arm | Aware arm |
 | --- | --- | --- |
