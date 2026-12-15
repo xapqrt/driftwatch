@@ -118,3 +118,12 @@ Completion path unchanged: the remaining 9 standard + 8 aware slots resume on Go
 gateway resets (next window ~5:37 AM IST Tue 15 Dec; one aware tail job is parked
 and will pick its slot then). The frozen completion table below stays TODO until
 the last slot closes; nothing moves into it early.
+
+## Update, Wed 16 Dec 2026 00:10 IST (critic-pass note, critic=fo-self per Vivaan Dec 15 direction)
+
+The completion-path line above predicted the Tue 15 Dec 5:37 AM reset would resume the remaining
+slots. It did not: no new replay progress since 12:19 PM IST Mon 14 Dec, all 20 run dirs still
+incomplete, and the pipeline processes are no longer running. The resumable pipeline
+(run_step3_rerun.sh) is being relaunched tonight; the numbers above are unchanged (1 standard + 2
+aware completed runs, same heldout results). Self-critic verdict on this doc: no blocking flaw;
+one minor fix (this stale prediction line, corrected here) — logged run=critic critic=fo-self.
