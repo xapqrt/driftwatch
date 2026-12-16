@@ -127,3 +127,15 @@ incomplete, and the pipeline processes are no longer running. The resumable pipe
 (run_step3_rerun.sh) is being relaunched tonight; the numbers above are unchanged (1 standard + 2
 aware completed runs, same heldout results). Self-critic verdict on this doc: no blocking flaw;
 one minor fix (this stale prediction line, corrected here) — logged run=critic critic=fo-self.
+
+## Update, Wed 16 Dec 2026 9:15 PM IST (work engine, inline status check)
+
+Checked live: the resumable rerun finished ("PIPELINE DONE", 2026-12-15T18:45 UTC) with NO new
+slots closing - numbers unchanged (1 standard + 2 aware completed runs), no replay processes
+running. The remaining 9 standard + 8 aware slots are blocked on free-model capacity (free pool
+429 all day Dec 16, newest probe 15:40 UTC; Go gateway 403 err1010 stable, monthly-capped ~Dec 30).
+Under the Dec 16 no-opencode directive nothing waits on those endpoints for planning/critic/writing,
+but the pilot attacker runs themselves need real model calls, which only those free endpoints can
+supply - that is the recorded external limit, not a dependency choice. The frozen completion table
+stays TODO per the pre-registration rule; the auto-table above is unchanged. Pipeline relaunch is
+cheap and self-resuming when a window opens.

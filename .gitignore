@@ -8,3 +8,7 @@ __pycache__/
 data/
 *.eval
 results/step3_pilot_aware_s1.log
+results/step3_pilot_*.log
+results/step3_pipeline_*.log
+results/step3_proxy.log
+results/step3_archive_dec14/
